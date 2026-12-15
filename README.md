@@ -8,7 +8,7 @@ A bilingual, browser-based media discovery and torrent-search interface. It prov
 
 ### Features
 
-- Separate Arabic and English interfaces: `index.html` and `index-en.html`.
+- Separate Arabic and English interfaces: `TorrentHub/public/index.html` and `index-en.html`.
 - Search and browse movies, TV shows, and anime with poster-based results and curated discovery sections.
 - Optional TMDB-powered search and discovery; the app does not ship with a TMDB API key.
 - Configurable search providers. Search URLs use `{query}` as the search-term placeholder.
@@ -20,7 +20,7 @@ A bilingual, browser-based media discovery and torrent-search interface. It prov
 
 | File | Description |
 |---|---|
-| `index.html` | Arabic interface (right-to-left) |
+| `TorrentHub/public/index.html` | Arabic interface (right-to-left) and qBittorrent alternative Web UI |
 | `index-en.html` | English interface (left-to-right) |
 | `README.md` | Setup, configuration, privacy, and troubleshooting |
 
@@ -31,12 +31,12 @@ A bilingual, browser-based media discovery and torrent-search interface. It prov
    git clone https://github.com/ibrahemrada-lgtm/torrenthub-cinema.git
    cd torrenthub-cinema
    ```
-2. Open `index.html` for Arabic or `index-en.html` for English in a modern browser.
+2. Open `TorrentHub/public/index.html` for Arabic or `index-en.html` for English in a modern browser.
 3. For more predictable browser storage and local integrations, serve the folder over HTTP instead of opening a `file://` URL. For example, with Python installed:
    ```bash
    python -m http.server 8000
    ```
-   Then visit `http://localhost:8000/` or `http://localhost:8000/index-en.html`.
+   Then visit `http://localhost:8000/TorrentHub/public/` for Arabic or `http://localhost:8000/index-en.html` for English.
 
 The app is a static front end; there is no build step or bundled backend. It loads Tailwind CSS, Lucide icons, and fonts from CDNs, so an internet connection is needed for those assets and online features.
 
@@ -66,9 +66,10 @@ The app also offers PKCE login when served over HTTPS. Trakt credentials and tok
 #### qBittorrent
 
 1. Install and run qBittorrent, then enable its Web UI in qBittorrent settings.
-2. Open **qBittorrent** in the app and enter the Web UI base URL, username, and password. The default URL shown by the app is `http://127.0.0.1:8080`; use the address configured in your own qBittorrent instance.
-3. Enable the connection and save. qBittorrent's search feature also requires its search plugins to be installed and working.
-4. Auto-search rules run only while the app is open. Detected quality, audio, and subtitle information is inferred from release names and is not guaranteed.
+2. To use this app as qBittorrent's alternative Web UI, open **Tools → Options → Web UI**, enable **Use alternative WebUI**, then browse to and select the `TorrentHub/public` folder from this repository. Select the folder containing `index.html`, not the `TorrentHub` parent folder or the HTML file itself.
+3. Open **qBittorrent** in the app and enter the Web UI base URL, username, and password. The default URL shown by the app is `http://127.0.0.1:8080`; use the address configured in your own qBittorrent instance.
+4. Enable the connection and save. qBittorrent's search feature also requires its search plugins to be installed and enabled. In qBittorrent, open the **Search** tab (enable it via **View → Search Engine** if needed), click **Search plugins**, then **Install a new one → Local file** and choose the downloaded `.py` file. Enable the plugin in the plugin list. See the [official qBittorrent search-plugin installation guide](https://github.com/qbittorrent/search-plugins/wiki/Install-search-plugins).
+5. Search plugins are third-party Python code. Install them only from sources you trust. Auto-search rules run only while the app is open. Detected quality, audio, and subtitle information is inferred from release names and is not guaranteed.
 
 **Security:** qBittorrent credentials are stored in browser local storage and are not encrypted by this app. Keep the Web UI limited to localhost or a trusted private network; do not expose it directly to the public internet. The browser may also restrict connections from a hosted HTTPS page to a local qBittorrent HTTP endpoint because of CORS or private-network policies. No proxy backend is included.
 
@@ -85,7 +86,7 @@ The app also offers PKCE login when served over HTTPS. Trakt credentials and tok
 - **Trakt will not connect:** verify the Client ID, complete the activation step, and reconnect if the token was revoked or expired.
 - **qBittorrent is unavailable:** confirm qBittorrent is running, the Web UI is enabled, the URL and credentials are correct, and browser cross-origin restrictions are not blocking the request.
 - **A search provider fails:** the site may be unavailable, may require access, or may have changed its URL format. Update it under **Manage Sites**.
-- **GitHub Pages (optional):** in the repository, open **Settings → Pages**, choose deployment from the `main` branch and `/ (root)`, then save. The root page is Arabic; open `/index-en.html` for English. qBittorrent remains a local integration and must be reachable from the visitor's browser.
+- **GitHub Pages (optional):** in the repository, open **Settings → Pages**, choose deployment from the `main` branch and `/ (root)`, then save. The Arabic app is at `/TorrentHub/public/` (or `/TorrentHub/public/index.html`); the English app is at `/index-en.html`. qBittorrent remains a local integration and must be reachable from the visitor's browser.
 
 ### Responsible use, attribution, and license
 
@@ -105,7 +106,7 @@ TorrentHub Cinema واجهة تعمل داخل المتصفح لاكتشاف ا�
 
 ### المزايا
 
-- `index.html`: الواجهة العربية من اليمين إلى اليسار.
+- `TorrentHub/public/index.html`: الواجهة العربية من اليمين إلى اليسار، وواجهة Web UI البديلة لـ qBittorrent.
 - `index-en.html`: الواجهة الإنجليزية من اليسار إلى اليمين.
 - البحث وتصفح الأفلام والمسلسلات والأنمي باستخدام الملصقات والأقسام المقترحة.
 - أقسام البحث والاكتشاف المعتمدة على TMDB بعد إضافة مفتاح API الخاص بك؛ لا يوجد مفتاح افتراضي مضمّن.
@@ -121,12 +122,12 @@ TorrentHub Cinema واجهة تعمل داخل المتصفح لاكتشاف ا�
    git clone https://github.com/ibrahemrada-lgtm/torrenthub-cinema.git
    cd torrenthub-cinema
    ```
-2. افتح `index.html` للواجهة العربية أو `index-en.html` للإنجليزية باستخدام متصفح حديث.
+2. افتح `TorrentHub/public/index.html` للواجهة العربية أو `index-en.html` للإنجليزية باستخدام متصفح حديث.
 3. لعمل أكثر استقراراً مع التخزين المحلي والتكاملات، شغّل الملفات عبر خادم HTTP محلي بدلاً من فتحها مباشرةً بصيغة `file://`:
    ```bash
    python -m http.server 8000
    ```
-   ثم افتح `http://localhost:8000/` للعربية أو `http://localhost:8000/index-en.html` للإنجليزية.
+   ثم افتح `http://localhost:8000/TorrentHub/public/` للعربية أو `http://localhost:8000/index-en.html` للإنجليزية.
 
 المشروع واجهة ثابتة ولا يحتاج إلى عملية بناء أو خادم خلفي. يتم تحميل Tailwind CSS وLucide والخطوط من خدمات CDN، لذلك تحتاج الواجهة والميزات المتصلة بالإنترنت إلى اتصال بالشبكة.
 
@@ -156,9 +157,10 @@ TorrentHub Cinema واجهة تعمل داخل المتصفح لاكتشاف ا�
 #### qBittorrent
 
 1. ثبّت qBittorrent وشغّله، ثم فعّل Web UI من إعداداته.
-2. افتح **qBittorrent** داخل التطبيق وأدخل رابط Web UI واسم المستخدم وكلمة المرور. الرابط الافتراضي الظاهر هو `http://127.0.0.1:8080`؛ استخدم العنوان المضبوط في نسختك.
-3. فعّل الاتصال واحفظ الإعدادات. ميزة البحث في qBittorrent تحتاج أيضاً إلى تثبيت إضافات البحث وتشغيلها.
-4. تعمل قواعد البحث التلقائي ما دام التطبيق مفتوحاً. استنتاج الجودة والصوت والترجمة من اسم الإصدار غير مضمون.
+2. لاستخدام التطبيق كواجهة Web UI بديلة، افتح **Tools → Options → Web UI** وفعّل **Use alternative WebUI**، ثم استعرض المجلد `TorrentHub/public` في هذا المستودع وحدّده. اختر المجلد الذي يحتوي على `index.html`، وليس المجلد الأب `TorrentHub` ولا ملف HTML نفسه.
+3. افتح **qBittorrent** داخل التطبيق وأدخل رابط Web UI واسم المستخدم وكلمة المرور. الرابط الافتراضي الظاهر هو `http://127.0.0.1:8080`؛ استخدم العنوان المضبوط في نسختك.
+4. فعّل الاتصال واحفظ الإعدادات. تحتاج ميزة البحث في qBittorrent أيضاً إلى تثبيت إضافات البحث وتفعيلها. في qBittorrent افتح تبويب **Search** (أظهره من **View → Search Engine** إذا لم يكن ظاهراً)، ثم اضغط **Search plugins** وبعدها **Install a new one → Local file** واختر ملف الإضافة الذي ينتهي بـ `.py`، ثم فعّلها من قائمة الإضافات. راجع [دليل تثبيت إضافات البحث الرسمي لـ qBittorrent](https://github.com/qbittorrent/search-plugins/wiki/Install-search-plugins).
+5. إضافات البحث شيفرات Python من جهات خارجية؛ ثبّت الإضافات من مصادر تثق بها فقط. تعمل قواعد البحث التلقائي ما دام التطبيق مفتوحاً. استنتاج الجودة والصوت والترجمة من اسم الإصدار غير مضمون.
 
 **تنبيه أمني:** تُحفظ بيانات qBittorrent في التخزين المحلي للمتصفح ولا يقوم التطبيق بتشفيرها. احصر Web UI على الجهاز المحلي أو شبكة خاصة موثوقة، ولا تعرضه مباشرةً على الإنترنت. قد يمنع المتصفح أيضاً الاتصال بين صفحة مستضافة عبر HTTPS وواجهة qBittorrent المحلية عبر HTTP بسبب سياسات CORS أو الشبكات الخاصة. لا يتضمن المشروع خادماً وسيطاً.
 
@@ -175,7 +177,7 @@ TorrentHub Cinema واجهة تعمل داخل المتصفح لاكتشاف ا�
 - **تعذر الاتصال بـ Trakt:** تحقق من Client ID وأكمل خطوة التفعيل، ثم أعد الاتصال إذا أُلغي الرمز أو انتهت صلاحيته.
 - **qBittorrent غير متاح:** تأكد من تشغيل البرنامج وتفعيل Web UI وصحة الرابط وبيانات الدخول، وتحقق من أن المتصفح لا يمنع الطلب بسبب قيود الاتصال بين النطاقات.
 - **موقع بحث لا يعمل:** قد يكون متوقفاً أو يتطلب صلاحية وصول أو غيّر صيغة الرابط؛ حدّثه من **Manage Sites**.
-- **النشر الاختياري عبر GitHub Pages:** افتح **Settings → Pages** في المستودع، واختر النشر من فرع `main` والمجلد `/ (root)` ثم احفظ. الصفحة الرئيسية عربية، والإنجليزية على `/index-en.html`. تكامل qBittorrent يبقى محلياً ويجب أن يكون متاحاً من متصفح المستخدم.
+- **النشر الاختياري عبر GitHub Pages:** افتح **Settings → Pages** في المستودع، واختر النشر من فرع `main` والمجلد `/ (root)` ثم احفظ. الواجهة العربية على `/TorrentHub/public/` (أو `/TorrentHub/public/index.html`)، والإنجليزية على `/index-en.html`. تكامل qBittorrent يبقى محلياً ويجب أن يكون متاحاً من متصفح المستخدم.
 
 ### الاستخدام المسؤول والنسبة والترخيص
 
