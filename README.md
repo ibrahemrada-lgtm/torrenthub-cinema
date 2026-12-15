@@ -4,6 +4,8 @@ A bilingual, browser-based media discovery and torrent-search interface. It prov
 
 [English](#english) | [العربية](#العربية)
 
+**Live site:** [Choose Arabic or English](https://ibrahemrada-lgtm.github.io/torrenthub-cinema/).
+
 ## English
 
 ### Features
@@ -102,6 +104,8 @@ This project is distributed under the [MIT License](LICENSE).
 ---
 
 ## العربية
+
+**الموقع المنشور:** [اختر العربية أو الإنجليزية](https://ibrahemrada-lgtm.github.io/torrenthub-cinema/).
 
 ### نبذة
 
