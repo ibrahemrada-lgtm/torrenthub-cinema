@@ -29,6 +29,23 @@ A bilingual, browser-based media discovery and torrent-search interface. It prov
 | `README.md` | Setup, configuration, privacy, and troubleshooting |
 | `LICENSE` | MIT License |
 
+### Screenshots
+
+Media artwork and titles are obscured in these screenshots.
+
+<p align="center">
+  <img src="screenshots/01-home.png" width="48%" alt="Home screen with media details obscured">
+  <img src="screenshots/02-search.png" width="48%" alt="Search screen with media artwork obscured">
+</p>
+<p align="center">
+  <img src="screenshots/03-calendar.png" width="48%" alt="Trakt calendar with media artwork and titles obscured">
+  <img src="screenshots/04-downloads.png" width="48%" alt="Download manager with media titles obscured">
+</p>
+<p align="center">
+  <img src="screenshots/05-notifications.png" width="48%" alt="Notifications screen with media details obscured">
+  <img src="screenshots/06-search-results.png" width="48%" alt="Torrent search with media artwork and titles obscured">
+</p>
+
 ### Quick start
 
 1. Download the files or clone this repository:
@@ -124,6 +141,10 @@ TorrentHub Cinema واجهة تعمل داخل المتصفح لاكتشاف ا�
 - تكامل اختياري مع تقويم Trakt وسجل المشاهدة.
 - تكامل اختياري مع qBittorrent للبحث وإدارة التنزيلات، مع قواعد بحث وتنزيل قابلة للإعداد.
 - حفظ المفضلة والسجل والإعدادات محلياً في المتصفح.
+
+### لقطات الشاشة
+
+أُخفيت الصور والعناوين الخاصة بالأعمال من اللقطات المنشورة؛ راجع معرض الصور في قسم [Screenshots](#screenshots) أعلاه.
 
 ### التشغيل السريع
 
