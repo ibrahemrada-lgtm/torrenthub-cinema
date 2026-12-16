@@ -29,6 +29,24 @@ A bilingual, browser-based media discovery and torrent-search interface. It prov
 | `README.md` | Setup, configuration, privacy, and troubleshooting |
 | `LICENSE` | MIT License |
 
+### Screenshots
+
+<p align="center">
+  <img src="screenshots/1%20(1).png" width="48%" alt="Screenshot 1">
+  <img src="screenshots/1%20(2).png" width="48%" alt="Screenshot 2">
+</p>
+<p align="center">
+  <img src="screenshots/1%20(3).png" width="48%" alt="Screenshot 3">
+  <img src="screenshots/1%20(4).png" width="48%" alt="Screenshot 4">
+</p>
+<p align="center">
+  <img src="screenshots/1%20(5).png" width="48%" alt="Screenshot 5">
+  <img src="screenshots/1%20(6).png" width="48%" alt="Screenshot 6">
+</p>
+<p align="center">
+  <img src="screenshots/1%20(7).png" width="48%" alt="Screenshot 7">
+</p>
+
 ### Quick start
 
 1. Download the files or clone this repository:
