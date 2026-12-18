@@ -4,7 +4,13 @@ TorrentHub is a modular, browser-based discovery and torrent search interface. I
 
 ## Preview
 
+### Dashboard
+
 ![TorrentHub dashboard preview](screenshots/torrenthub-dashboard.png)
+
+### qBittorrent Integration
+
+![TorrentHub qBittorrent settings preview](screenshots/torrenthub-qbittorrent-settings.png)
 
 ## Features
 
