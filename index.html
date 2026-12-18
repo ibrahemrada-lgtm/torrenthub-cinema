@@ -1,74 +1,1994 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Choose the Arabic or English TorrentHub Cinema interface.">
-  <title>TorrentHub Cinema | اختر اللغة</title>
-  <style>
-    :root {
-      color-scheme: dark;
-      font-family: system-ui, sans-serif;
-      background: #070b14;
-      color: #f3f4f6;
-    }
-    body {
-      box-sizing: border-box;
-      display: grid;
-      min-height: 100vh;
-      margin: 0;
-      padding: 2rem;
-      place-items: center;
-      background: radial-gradient(ellipse at top, #172554 0, #070b14 60%);
-    }
-    main {
-      width: min(100%, 44rem);
-      text-align: center;
-    }
-    h1 { margin-bottom: .5rem; }
-    .subtitle { color: #cbd5e1; margin-bottom: 2rem; }
-    .choices {
-      display: grid;
-      gap: 1rem;
-      grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-    }
-    section {
-      padding: 1.5rem;
-      border: 1px solid #334155;
-      border-radius: 1rem;
-      background: rgb(15 23 42 / 85%);
-    }
-    section h2 { margin-top: 0; }
-    a {
-      display: inline-block;
-      margin: .35rem;
-      padding: .65rem 1rem;
-      border-radius: .55rem;
-      background: #4f46e5;
-      color: white;
-      text-decoration: none;
-    }
-    a:hover, a:focus-visible { background: #6366f1; }
-    .download { background: #334155; }
-    .download:hover, .download:focus-visible { background: #475569; }
-  </style>
-</head>
-<body>
-  <main>
-    <h1>TorrentHub Cinema</h1>
-    <p class="subtitle">اختر لغة الواجهة / Choose your interface language</p>
-    <div class="choices">
-      <section lang="ar" dir="rtl">
-        <h2>العربية</h2>
-        <a href="TorrentHubAr/public/">فتح الواجهة</a>
-        <a class="download" href="TorrentHubAr/public/index.html" download="index.html">تنزيل نسخة qBittorrent</a>
-      </section>
-      <section lang="en" dir="ltr">
-        <h2>English</h2>
-        <a href="TorrentHubEn/public/">Open interface</a>
-        <a class="download" href="TorrentHubEn/public/index.html" download="index.html">Download qBittorrent version</a>
-      </section>
-    </div>
-  </main>
-</body>
+<html lang="en" dir="ltr" class="dark">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>TorrentHub Cinema | Poster-Based Torrent Search</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cairo:wght@400;600;700;800;900&display=swap"
+            rel="stylesheet"
+        />
+        <script src="https://cdn.tailwindcss.com"></script>
+        <script src="https://unpkg.com/lucide@latest"></script>
+        <script src="assets/js/tailwind-config.js"></script>
+        <link rel="stylesheet" href="assets/css/layout.css" />
+        <link rel="stylesheet" href="assets/css/rtl.css" />
+        <link rel="stylesheet" href="assets/css/theme-palette.css" />
+<link rel="stylesheet" href="assets/css/theme-components.css" />
+        <script src="assets/js/theme-settings.js"></script>
+    </head>
+    <body class="antialiased selection:bg-indigo-500 selection:text-white pb-16">
+        <header class="site-header absolute inset-x-0 top-0 z-40 glass border-b border-slate-800/80">
+            <div
+                class="w-full max-w-none px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3"
+            >
+                <div
+                    class="site-brand order-1 shrink-0 flex items-center gap-3 cursor-pointer select-none"
+                    onclick="location.reload()"
+                >
+                    <div
+                        class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-cyan-500 flex items-center justify-center shadow-lg shadow-indigo-500/30"
+                    >
+                        <i data-lucide="magnet" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div>
+                        <h1
+                            class="text-lg sm:text-xl font-extrabold tracking-tight bg-gradient-to-l from-white via-slate-200 to-indigo-300 bg-clip-text text-transparent"
+                        >
+                            TorrentHub <span class="text-cyan-400 font-en text-sm font-bold">PRO</span>
+                        </h1>
+                    </div>
+                </div>
+
+                <div
+                    class="site-nav order-2 flex flex-1 min-w-0 items-center justify-start gap-1.5 sm:gap-2 flex-nowrap"
+                >
+                    <button
+                        type="button"
+                        onclick="openSitesModal()"
+                        id="navLocalSyncBtn"
+                        title="Manual Backup & Import"
+                        aria-label="Backup"
+                        class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-400/25 hover:border-emerald-500/40 text-xs sm:text-sm font-semibold text-slate-200 transition active:scale-95"
+                    >
+                        <i data-lucide="hard-drive" class="w-4 h-4 text-emerald-400"></i>
+                        <span class="site-nav-label hidden lg:inline">Backup</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        onclick="showDownloadsView()"
+                        id="navDownloadsBtn"
+                        aria-label="Downloads"
+                        class="flex items-center gap-2 px-3 py-2 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-400/25 hover:border-cyan-500/40 text-xs sm:text-sm font-semibold text-slate-200 transition active:scale-95"
+                    >
+                        <i data-lucide="arrow-down-circle" class="w-4 h-4 text-cyan-400"></i>
+                        <span class="site-nav-label hidden md:inline">Downloads</span>
+                        <span
+                            id="downloadsCountBadge"
+                            class="site-nav-count px-1.5 py-0.5 text-[10px] rounded-full bg-cyan-500/20 text-cyan-300 font-en font-bold"
+                            >0</span
+                        >
+                    </button>
+
+                    <button
+                        type="button"
+                        onclick="showFavoritesView()"
+                        id="navFavoritesBtn"
+                        aria-label="Favorites"
+                        class="relative flex items-center gap-2 px-3 py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-400/25 hover:border-rose-500/40 text-xs sm:text-sm font-semibold text-slate-200 transition active:scale-95"
+                    >
+                        <i data-lucide="heart" class="w-4 h-4 text-rose-400"></i>
+                        <span class="site-nav-label hidden md:inline">Favorites</span>
+                        <span
+                            id="favoritesCountBadge"
+                            class="site-nav-count px-1.5 py-0.5 text-[10px] rounded-full bg-rose-500/20 text-rose-300 font-en font-bold"
+                            >0</span
+                        >
+                        <span
+                            id="watchlistNewNavBadge"
+                            class="hidden px-1.5 py-0.5 text-[10px] rounded-full bg-emerald-500 text-slate-950 font-en font-extrabold animate-pulse"
+                            >🆕 0</span
+                        >
+                    </button>
+
+                    <button
+                        type="button"
+                        onclick="showOpenedHistoryView()"
+                        id="navHistoryBtn"
+                        aria-label="Watch History"
+                        class="flex items-center gap-2 px-3 py-2 rounded-xl bg-indigo-500/10 hover:bg-indigo-500/20 border border-indigo-400/25 hover:border-indigo-500/40 text-xs sm:text-sm font-semibold text-slate-200 transition active:scale-95"
+                    >
+                        <i data-lucide="history" class="w-4 h-4 text-indigo-400"></i>
+                        <span class="site-nav-label hidden md:inline font-en">History</span>
+                        <span
+                            id="openedHistoryCountBadge"
+                            class="site-nav-count px-1.5 py-0.5 text-[10px] rounded-full bg-indigo-500/20 text-indigo-300 font-en font-bold"
+                            >0</span
+                        >
+                    </button>
+
+                    <button
+                        type="button"
+                        onclick="openTraktModal()"
+                        id="navTraktSettingsBtn"
+                        aria-label="Trakt Settings"
+                        class="flex items-center gap-2 px-3 py-2 rounded-xl bg-purple-500/10 hover:bg-purple-500/20 border border-purple-400/25 hover:border-purple-500/40 text-xs sm:text-sm font-semibold text-slate-200 transition active:scale-95"
+                    >
+                        <i data-lucide="calendar-days" class="w-4 h-4 text-purple-400"></i>
+                        <span class="site-nav-label hidden md:inline font-en">Trakt</span>
+                        <span id="traktStatusDot" class="w-2 h-2 rounded-full bg-slate-500"></span>
+                    </button>
+
+                    <div class="relative" id="notificationsBoxWrapper">
+                        <button
+                            type="button"
+                            onclick="toggleNotificationsDropdown()"
+                            id="navNotificationsBtn"
+                            aria-label="Notifications"
+                            class="relative flex items-center gap-2 px-3 py-2 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-400/25 hover:border-emerald-500/40 text-xs sm:text-sm font-semibold text-slate-200 transition active:scale-95"
+                        >
+                            <i data-lucide="bell" class="w-4 h-4 text-emerald-400"></i>
+                            <span class="site-nav-label hidden md:inline">Notifications</span>
+                            <span
+                                id="notificationsUnreadBadge"
+                                class="site-nav-count hidden px-1.5 py-0.5 text-[10px] rounded-full bg-emerald-500 text-slate-950 font-en font-extrabold"
+                                >0</span
+                            >
+                        </button>
+
+                        <div
+                            id="notificationsDropdown"
+                            class="hidden fixed sm:absolute left-3 sm:left-0 right-3 sm:right-auto top-16 sm:top-full mt-2 w-auto sm:w-96 z-50 glass-heavy border border-slate-700/90 rounded-2xl shadow-2xl overflow-hidden"
+                        >
+                            <div
+                                class="flex items-center justify-between px-4 py-3 border-b border-slate-800/90 bg-slate-950/80"
+                            >
+                                <div class="flex items-center gap-2">
+                                    <i data-lucide="bell-ring" class="w-4 h-4 text-emerald-400"></i>
+                                    <span class="text-xs sm:text-sm font-extrabold text-white"
+                                        >New Episode Notifications</span
+                                    >
+                                </div>
+                                <button
+                                    type="button"
+                                    onclick="markAllNotificationsRead()"
+                                    class="text-[11px] font-bold text-emerald-300 hover:text-emerald-200 transition"
+                                >
+                                    Mark All as Read
+                                </button>
+                            </div>
+                            <div
+                                id="notificationsList"
+                                class="max-h-96 overflow-y-auto divide-y divide-slate-800/70"
+                            ></div>
+                        </div>
+                    </div>
+
+                    <button
+                        type="button"
+                        onclick="openQbitModal()"
+                        id="navQbitBtn"
+                        aria-label="qBittorrent"
+                        class="flex items-center gap-2 px-3 py-2 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-400/25 hover:border-cyan-500/40 text-xs sm:text-sm font-semibold text-slate-200 transition active:scale-95"
+                    >
+                        <i data-lucide="download-cloud" class="w-4 h-4 text-cyan-400"></i>
+                        <span class="site-nav-label hidden md:inline font-en">qBittorrent</span>
+                        <span id="qbitStatusDot" class="w-2 h-2 rounded-full bg-slate-500"></span>
+                    </button>
+
+                    <button
+                        type="button"
+                        onclick="openSettingsModal()"
+                        id="navTmdbKeyBtn"
+                        aria-label="TMDB Key"
+                        class="flex items-center gap-2 px-3 py-2 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-400/25 hover:border-amber-500/40 text-xs sm:text-sm font-semibold text-slate-200 transition active:scale-95"
+                    >
+                        <i data-lucide="key-round" class="w-4 h-4 text-amber-400"></i>
+                        <span class="site-nav-label hidden md:inline">TMDB Key</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        onclick="openSitesModal()"
+                        id="navMySitesBtn"
+                        aria-label="My Sites"
+                        class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-bold shadow-lg shadow-indigo-600/25 transition active:scale-95"
+                    >
+                        <i data-lucide="layers" class="w-4 h-4"></i>
+                        <span class="site-nav-label">My Sites (<span id="activeSitesCount">0</span>)</span>
+                    </button>
+
+                    <div class="site-nav-search" role="search">
+                        <input
+                            id="navSearchInput"
+                            type="search"
+                            dir="ltr"
+                            autocomplete="off"
+                            aria-label="Quick Search"
+                            placeholder="Search"
+                            onkeydown="if (event.key === 'Enter') submitNavSearch();"
+                        />
+                        <button type="button" onclick="submitNavSearch()" aria-label="Search">
+                            <i data-lucide="search" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                    <button
+                        type="button"
+                        id="languageToggle"
+                        onclick="toggleTorrentHubLanguage()"
+                        class="shrink-0 flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs sm:text-sm font-bold text-white transition"
+                        aria-label="Switch to Arabic"
+                        title="Switch language"
+                    >
+                        العربية
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="w-full max-w-none px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8">
+            <section
+                id="featuredReleasesSection"
+                class="mb-8 -mt-6 sm:-mt-8 -mx-4 sm:-mx-6 lg:-mx-8"
+                aria-label="Top New Releases"
+            >
+                <span id="featuredCount" class="hidden">Loading picks...</span>
+                <div
+                    id="featuredCarousel"
+                    class="relative min-h-[500px] sm:min-h-[540px] lg:min-h-[600px] overflow-hidden bg-slate-950"
+                >
+                    <div id="featuredBackdrop" class="featured-backdrop absolute inset-0 opacity-60"></div>
+                    <div class="featured-shade absolute inset-0"></div>
+                    <button
+                        type="button"
+                        onclick="loadFeaturedReleases(true)"
+                        aria-label="Refresh New Releases"
+                        class="absolute left-4 top-20 sm:left-6 sm:top-20 z-20 rounded-full border border-white/20 bg-black/50 p-2.5 text-white hover:bg-black/75 transition"
+                    >
+                        <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                    </button>
+                    <div
+                        class="featured-carousel-content relative z-10 flex min-h-[500px] sm:min-h-[540px] lg:min-h-[600px] flex-col justify-end sm:justify-center p-5 sm:p-8 lg:p-12"
+                    >
+                        <div id="featuredContent" class="w-full max-w-2xl lg:self-start" dir="ltr">
+                            <div class="flex flex-wrap items-center gap-2 mb-4">
+                                <span
+                                    id="featuredMediaType"
+                                    class="px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-200 border border-cyan-300/30 text-[11px] font-extrabold font-en"
+                                    >NEW RELEASE</span
+                                >
+                                <span
+                                    id="featuredReleaseType"
+                                    class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-200 border border-emerald-300/30 text-[11px] font-extrabold font-en"
+                                    >DIGITAL RELEASE</span
+                                >
+                                <span
+                                    id="featuredRating"
+                                    class="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 text-xs font-extrabold font-en"
+                                    >★ —</span
+                                >
+                            </div>
+                            <h3
+                                id="featuredTitle"
+                                class="text-3xl sm:text-4xl lg:text-5xl font-black text-white font-en leading-tight drop-shadow-lg"
+                            >
+                                Finding the best new picks for you...
+                            </h3>
+                            <p
+                                id="featuredOverview"
+                                class="mt-4 max-w-xl text-sm sm:text-base text-slate-200/90 leading-relaxed line-clamp-3"
+                            >
+                                We collect the latest digital movie releases and highly rated TV shows and
+                                anime.
+                            </p>
+                            <div id="featuredGenres" class="mt-4 flex flex-wrap gap-2 text-xs font-en"></div>
+                            <button
+                                id="featuredMoreInfo"
+                                type="button"
+                                onclick="openFeaturedItem()"
+                                disabled
+                                class="mt-6 inline-flex items-center gap-2 rounded-xl bg-rose-600 hover:bg-rose-500 disabled:opacity-60 px-5 py-3 text-white font-bold transition active:scale-95"
+                            >
+                                <i data-lucide="info" class="w-4 h-4"></i>
+                                <span>More Info</span>
+                            </button>
+                        </div>
+                        <div class="absolute bottom-4 right-4 sm:right-8 flex items-center gap-2">
+                            <button
+                                type="button"
+                                onclick="stepFeaturedItem(-1)"
+                                aria-label="Previous Item"
+                                class="rounded-full border border-white/20 bg-black/45 p-2 text-white hover:bg-black/70 transition"
+                            >
+                                <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                            </button>
+                            <button
+                                type="button"
+                                onclick="stepFeaturedItem(1)"
+                                aria-label="Next Item"
+                                class="rounded-full border border-white/20 bg-black/45 p-2 text-white hover:bg-black/70 transition"
+                            >
+                                <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                            </button>
+                            <span
+                                id="featuredPosition"
+                                dir="ltr"
+                                class="min-w-12 text-center text-xs font-en font-bold text-white/80"
+                            ></span>
+                        </div>
+                        <div
+                            id="featuredDots"
+                            class="absolute bottom-5 left-5 sm:left-8 flex max-w-[45%] items-center gap-1.5 overflow-hidden"
+                        ></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="glass rounded-2xl p-4 sm:p-6 shadow-2xl mb-8">
+                <div class="flex flex-col lg:flex-row gap-3">
+                    <div class="relative flex-1" id="searchBoxWrapper">
+                        <div
+                            class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none text-slate-400"
+                        >
+                            <i data-lucide="search" class="w-5 h-5"></i>
+                        </div>
+                        <input
+                            type="text"
+                            id="searchInput"
+                            dir="ltr"
+                            autocomplete="off"
+                            placeholder="Search for a movie, TV show, or anime... (e.g. Dune, Breaking Bad, Attack on Titan)"
+                            class="w-full bg-slate-900/90 border border-slate-700/80 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 rounded-xl py-3.5 pr-12 pl-10 text-sm sm:text-base text-white placeholder-slate-500 outline-none transition"
+                            onfocus="showSearchHistoryDropdown()"
+                            oninput="filterSearchHistoryDropdown()"
+                            onkeydown="
+                                if (event.key === 'Enter') {
+                                    hideSearchHistoryDropdown();
+                                    handleSearch();
+                                }
+                            "
+                        />
+                        <button
+                            type="button"
+                            id="clearSearchBtn"
+                            onclick="clearSearchInput()"
+                            class="hidden absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400 hover:text-white"
+                        >
+                            <i data-lucide="x-circle" class="w-5 h-5"></i>
+                        </button>
+
+                        <div
+                            id="searchHistoryDropdown"
+                            class="hidden absolute right-0 left-0 top-full mt-2 z-[60] glass-heavy border border-slate-700/90 rounded-2xl shadow-2xl overflow-hidden"
+                        >
+                            <div
+                                class="flex items-center justify-between px-4 py-2.5 border-b border-slate-800/90 bg-slate-950/70"
+                            >
+                                <span class="text-[11px] font-bold text-slate-400 flex items-center gap-1.5">
+                                    <i data-lucide="history" class="w-3.5 h-3.5 text-cyan-400"></i>
+                                    <span>Recent Searches</span>
+                                </span>
+                                <button
+                                    type="button"
+                                    onclick="clearAllSearchHistory()"
+                                    class="text-[11px] text-rose-400 hover:text-rose-300 font-semibold transition"
+                                >
+                                    Clear History
+                                </button>
+                            </div>
+                            <div
+                                id="searchHistoryList"
+                                class="max-h-60 overflow-y-auto divide-y divide-slate-800/50"
+                            ></div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap sm:flex-nowrap gap-2">
+                        <button
+                            type="button"
+                            onclick="handleSearch()"
+                            class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white font-bold text-sm sm:text-base shadow-lg shadow-indigo-600/20 transition active:scale-95"
+                        >
+                            <i data-lucide="film" class="w-4 h-4"></i>
+                            <span>Poster Search</span>
+                        </button>
+
+                        <button
+                            type="button"
+                            onclick="openDirectSearchModal()"
+                            class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-semibold text-xs sm:text-sm transition active:scale-95"
+                        >
+                            <i data-lucide="zap" class="w-4 h-4 text-amber-400"></i>
+                            <span>Quick Direct Search</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="mt-3 flex flex-wrap items-center gap-2" aria-label="Search filters">
+                    <label class="text-xs text-slate-400" for="searchTypeFilter">Type</label>
+                    <select
+                        id="searchTypeFilter"
+                        onchange="handleSearch()"
+                        class="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white outline-none"
+                    >
+                        <option value="all">All</option>
+                        <option value="movie">Movies</option>
+                        <option value="tv">TV Shows</option>
+                    </select>
+                    <label class="text-xs text-slate-400" for="searchYearFilter">Year</label>
+                    <input
+                        id="searchYearFilter"
+                        type="number"
+                        min="1900"
+                        max="2100"
+                        inputmode="numeric"
+                        placeholder="e.g. 2024"
+                        oninput="scheduleSearchFilter()"
+                        class="w-28 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white outline-none"
+                    />
+                </div>
+
+                <div
+                    class="mt-4 pt-4 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-4"
+                >
+                    <div
+                        class="flex items-center gap-1.5 bg-slate-900/90 p-1 rounded-xl border border-slate-800 flex-wrap"
+                    >
+                        <button
+                            type="button"
+                            onclick="setMediaType('tmdb')"
+                            id="tab-tmdb"
+                            class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition bg-indigo-600 text-white flex items-center gap-1.5"
+                        >
+                            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                            <span class="font-en">TMDB</span>
+                        </button>
+                        <button
+                            type="button"
+                            onclick="setMediaType('imdb')"
+                            id="tab-imdb"
+                            class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition text-slate-400 hover:text-white flex items-center gap-1.5"
+                        >
+                            <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                            <span class="font-en">IMDb</span>
+                        </button>
+                        <button
+                            type="button"
+                            onclick="setMediaType('rt')"
+                            id="tab-rt"
+                            class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition text-slate-400 hover:text-white flex items-center gap-1.5"
+                        >
+                            <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+                            <span class="font-en">Rotten Tomatoes</span>
+                        </button>
+                        <button
+                            type="button"
+                            onclick="showFavoritesView()"
+                            id="tab-favorites"
+                            class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition text-slate-400 hover:text-white flex items-center gap-1.5"
+                        >
+                            <span>❤️ Favorites</span>
+                            <span id="tabFavoritesCount" class="text-[11px] font-en opacity-80">(0)</span>
+                            <span
+                                id="watchlistNewTabBadge"
+                                class="hidden px-1.5 py-0.5 text-[10px] rounded-full bg-emerald-500 text-slate-950 font-en font-extrabold"
+                                >🆕 0</span
+                            >
+                        </button>
+                        <button
+                            type="button"
+                            onclick="showDownloadsView()"
+                            id="tab-downloads"
+                            class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition text-slate-400 hover:text-white flex items-center gap-1.5"
+                        >
+                            <span>⬇️ Downloads</span>
+                            <span id="tabDownloadsCount" class="text-[11px] font-en opacity-80">(0)</span>
+                        </button>
+                        <button
+                            type="button"
+                            onclick="showTraktCalendarView()"
+                            id="tab-trakt-calendar"
+                            class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition text-slate-400 hover:text-white flex items-center gap-1.5"
+                        >
+                            <span>📅 Trakt Calendar</span>
+                            <span id="tabTraktCalendarCount" class="text-[11px] font-en opacity-80">(0)</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mb-6">
+                <div class="flex items-center justify-between mb-2.5">
+                    <h2 class="text-xs sm:text-sm font-bold text-slate-400 flex items-center gap-2">
+                        <i data-lucide="globe" class="w-4 h-4 text-cyan-400"></i>
+                        <span>Your enabled torrent sites (click a site to open it):</span>
+                    </h2>
+                    <button
+                        type="button"
+                        onclick="openSitesModal()"
+                        class="text-xs text-indigo-400 hover:text-indigo-300 font-semibold flex items-center gap-1"
+                    >
+                        <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                        <span>Manage Sites</span>
+                    </button>
+                </div>
+                <div id="quickSitesBar" class="flex flex-wrap gap-2"></div>
+            </section>
+
+            <div class="flex items-center justify-between mb-5">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-1.5 h-6 rounded-full bg-gradient-to-b from-indigo-500 to-cyan-400"></div>
+                    <h2 id="resultsHeading" class="text-lg sm:text-xl font-bold text-white">
+                        Find Something to Watch
+                    </h2>
+                </div>
+                <span
+                    id="resultsCount"
+                    class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-800/80 text-slate-400 border border-slate-700/50"
+                ></span>
+            </div>
+
+            <div
+                id="catalogFilters"
+                class="hidden mb-6 rounded-2xl border border-slate-800 bg-slate-900/55 p-3 sm:p-4"
+            >
+                <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+                    <div>
+                        <p class="text-sm font-extrabold text-white">Choose a Mood</p>
+                        <p class="text-[11px] text-slate-400 mt-1">
+                            Two rotating daily themes with trusted TMDB picks, refreshed without repeating
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2" role="group" aria-label="Filter Recommendation Lists">
+                        <button
+                            id="catalogFilterAll"
+                            type="button"
+                            onclick="setCatalogFilter('all')"
+                            aria-pressed="true"
+                            class="catalog-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold transition"
+                        >
+                            All
+                        </button>
+                        <button
+                            id="catalogFilterMovies"
+                            type="button"
+                            onclick="setCatalogFilter('movies')"
+                            aria-pressed="false"
+                            class="catalog-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold transition"
+                        >
+                            Movies
+                        </button>
+                        <button
+                            id="catalogFilterSeries"
+                            type="button"
+                            onclick="setCatalogFilter('series')"
+                            aria-pressed="false"
+                            class="catalog-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold transition"
+                        >
+                            TV Shows
+                        </button>
+                        <button
+                            id="catalogFilterAnime"
+                            type="button"
+                            onclick="setCatalogFilter('anime')"
+                            aria-pressed="false"
+                            class="catalog-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold transition"
+                        >
+                            Anime
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="loadingState" class="hidden py-20 flex flex-col items-center justify-center text-center">
+                <div
+                    class="w-12 h-12 border-4 border-indigo-500/30 border-t-indigo-500 rounded-full animate-spin mb-4"
+                ></div>
+                <p class="text-slate-300 font-semibold">Loading posters and lists...</p>
+            </div>
+
+            <div id="postersGrid" class="space-y-9"></div>
+
+            <div id="loadMoreSectionsWrap" class="hidden mt-8 flex justify-center">
+                <button
+                    type="button"
+                    onclick="revealMoreCatalogSections()"
+                    class="px-5 py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-xs sm:text-sm font-bold text-cyan-300 transition active:scale-95"
+                >
+                    Load More Sections ↓
+                </button>
+            </div>
+
+            <div id="emptyState" class="hidden glass rounded-2xl p-10 text-center my-6">
+                <div
+                    class="w-16 h-16 rounded-2xl bg-slate-800/80 flex items-center justify-center mx-auto mb-4 text-slate-400"
+                >
+                    <i data-lucide="film" class="w-8 h-8"></i>
+                </div>
+                <h3 id="emptyTitle" class="text-lg font-bold text-white mb-2">No matching posters found</h3>
+                <p id="emptyDesc" class="text-sm text-slate-400 max-w-md mx-auto mb-5">
+                    Check the title or try searching torrent sites directly.
+                </p>
+                <button
+                    type="button"
+                    onclick="openDirectSearchModal()"
+                    class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold transition"
+                >
+                    Search Torrent Sites Directly
+                </button>
+            </div>
+        </main>
+
+        <!-- ===================================================================== -->
+
+        <!-- ===================================================================== -->
+        <div
+            id="movieModal"
+            class="fixed inset-0 z-[55] hidden items-center justify-center p-2 sm:p-3 bg-black/85 backdrop-blur-md overflow-hidden"
+        >
+            <div
+                class="glass-heavy relative border border-slate-700/80 rounded-2xl w-[98vw] max-w-[98vw] h-[94vh] max-h-[94vh] flex flex-col overflow-hidden shadow-2xl animate-modal"
+            >
+                <div
+                    class="relative z-10 flex items-center justify-between px-5 sm:px-8 py-3.5 border-b border-slate-800/90 bg-slate-950/70 shrink-0"
+                >
+                    <div class="flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                        <span class="text-xs sm:text-sm font-bold text-slate-200">Torrent Search Studio</span>
+                    </div>
+                    <button
+                        type="button"
+                        onclick="closeMovieModal()"
+                        class="p-2 rounded-xl bg-slate-800/80 hover:bg-rose-500/20 hover:text-rose-400 text-slate-400 transition active:scale-95"
+                    >
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <div
+                    class="relative z-10 flex-1 p-5 sm:p-8 lg:px-10 grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8 overflow-y-auto"
+                >
+                    <div
+                        class="md:col-span-4 lg:col-span-3 flex flex-col items-center md:sticky md:top-0 self-start"
+                    >
+                        <div class="relative w-48 sm:w-full max-w-[270px]">
+                            <div
+                                class="relative aspect-[2/3] w-full rounded-2xl overflow-hidden shadow-2xl border border-white/10 bg-slate-900"
+                            >
+                                <img
+                                    id="modalPoster"
+                                    src=""
+                                    alt="Poster"
+                                    onerror="
+                                        this.src = 'https://placehold.co/400x600/111827/6366f1?text=No+Poster'
+                                    "
+                                    class="w-full h-full object-cover"
+                                />
+                            </div>
+                        </div>
+                        <div class="mt-3.5 flex flex-wrap justify-center gap-2 text-xs">
+                            <span
+                                id="modalTypeBadge"
+                                class="px-2.5 py-1 rounded-lg bg-cyan-500/15 text-cyan-300 font-bold border border-cyan-500/30"
+                            ></span>
+                            <span
+                                id="modalYearBadge"
+                                class="px-2.5 py-1 rounded-lg bg-indigo-500/15 text-indigo-300 font-en font-bold border border-indigo-500/30"
+                            ></span>
+                            <span
+                                id="modalGenreBadge"
+                                class="px-2.5 py-1 rounded-lg bg-slate-800/90 text-slate-300 border border-slate-700/80"
+                            ></span>
+                        </div>
+                        <div
+                            id="modalGenres"
+                            dir="ltr"
+                            aria-label="Genres"
+                            class="mt-2 flex flex-wrap justify-center gap-1.5 text-[11px] font-en"
+                        ></div>
+                    </div>
+
+                    <div class="md:col-span-8 lg:col-span-9 flex flex-col justify-between space-y-4">
+                        <div>
+                            <div class="flex items-start justify-between gap-3 mb-1.5">
+                                <h3
+                                    id="modalTitle"
+                                    data-no-translate="true"
+                                    dir="ltr"
+                                    class="text-xl sm:text-3xl font-extrabold text-white font-en text-left leading-tight"
+                                ></h3>
+                                <div class="flex items-center gap-2 shrink-0">
+                                    <button
+                                        type="button"
+                                        id="modalTraktWatchedBtn"
+                                        onclick="toggleCurrentTraktWatched()"
+                                        disabled
+                                        class="px-2.5 py-1.5 rounded-xl bg-slate-800/90 border border-slate-700 text-slate-400 text-xs font-bold flex items-center gap-1.5 transition disabled:opacity-60 disabled:cursor-not-allowed"
+                                        title="Checking Trakt watch status"
+                                    >
+                                        <i data-lucide="circle-check" class="w-4 h-4"></i>
+                                        <span id="modalTraktWatchedText">Trakt</span>
+                                    </button>
+                                    <button
+                                        type="button"
+                                        id="modalFavoriteBtn"
+                                        onclick="toggleCurrentItemFavorite()"
+                                        class="px-3 py-1.5 rounded-xl bg-slate-800/90 hover:bg-rose-500/20 border border-slate-700 hover:border-rose-500/40 text-slate-300 text-xs font-bold flex items-center gap-1.5 transition active:scale-95"
+                                    >
+                                        <i data-lucide="heart" class="w-4 h-4"></i>
+                                        <span id="modalFavoriteText">Favorite</span>
+                                    </button>
+                                    <span
+                                        id="modalRatingBadge"
+                                        class="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-300 border border-amber-500/30 font-en text-xs font-extrabold"
+                                    ></span>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-wrap items-center gap-2 mb-3">
+                                <span id="modalWatchlistStatusBadge" class="hidden"></span>
+                                <button
+                                    type="button"
+                                    id="modalAutoSearchLatestEpBtn"
+                                    onclick="autoSearchLatestWatchlistEpisode()"
+                                    class="hidden px-3 py-1 rounded-lg bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 text-[11px] font-extrabold flex items-center gap-1.5 shadow transition active:scale-95"
+                                >
+                                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                                    <span id="modalAutoSearchLatestEpText">Auto-search Latest Episode</span>
+                                </button>
+                                <button
+                                    type="button"
+                                    id="modalMarkSeenBtn"
+                                    onclick="markCurrentSeriesEpisodeSeen()"
+                                    class="hidden px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/50 text-emerald-200 text-[11px] font-extrabold transition active:scale-95"
+                                >
+                                    ✓ Set as Latest Episode
+                                </button>
+                            </div>
+
+                            <p
+                                id="modalOverview"
+                                dir="ltr"
+                                class="text-xs sm:text-sm text-slate-400 leading-relaxed mb-4"
+                            ></p>
+
+                            <div class="mb-4">
+                                <button
+                                    type="button"
+                                    id="modalTrailerBtn"
+                                    onclick="playMovieTrailer()"
+                                    class="hidden inline-flex items-center gap-2 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-2 text-sm font-bold text-red-300 transition hover:border-red-400/50 hover:bg-red-500/20"
+                                >
+                                    <i data-lucide="youtube" class="h-4 w-4"></i>
+                                    <span>Watch Trailer</span>
+                                </button>
+                                <div
+                                    id="modalTrailerPlayer"
+                                    class="hidden mt-3 overflow-hidden rounded-2xl border border-slate-700 bg-black"
+                                >
+                                    <div class="flex items-center justify-between gap-3 border-b border-slate-700 bg-slate-900/90 px-3 py-2">
+                                        <span class="text-xs font-bold text-slate-200">Watch Trailer</span>
+                                        <button
+                                            type="button"
+                                            onclick="closeMovieTrailer()"
+                                            class="rounded-lg px-2.5 py-1 text-xs font-bold text-slate-300 transition hover:bg-slate-800 hover:text-white"
+                                        >
+                                            Close
+                                        </button>
+                                    </div>
+                                    <div class="aspect-video w-full">
+                                        <iframe
+                                            id="modalTrailerFrame"
+                                            class="h-full w-full"
+                                            src="about:blank"
+                                            title="Movie trailer"
+                                            loading="lazy"
+                                            referrerpolicy="strict-origin-when-cross-origin"
+                                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                            allowfullscreen
+                                        ></iframe>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div
+                                id="tvSelectorBox"
+                                class="hidden bg-gradient-to-br from-slate-900/95 to-indigo-950/30 border border-indigo-500/30 rounded-2xl p-4 mb-4 space-y-3"
+                            >
+                                <div class="flex items-center justify-between flex-wrap gap-2">
+                                    <span
+                                        class="text-xs font-extrabold text-cyan-300 flex items-center gap-1.5"
+                                    >
+                                        <i data-lucide="tv" class="w-4 h-4"></i>
+                                        <span>Select Season and Episode (S01E01)</span>
+                                    </span>
+                                    <span id="tvEpisodesStatus" class="text-[11px] text-slate-400"></span>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-[11px] font-bold text-slate-400 mb-1"
+                                            >Season</label
+                                        >
+                                        <select
+                                            id="seasonSelect"
+                                            onchange="handleSeasonChange()"
+                                            class="w-full bg-slate-950/90 border border-slate-700 focus:border-cyan-400 rounded-xl px-3 py-2 text-xs sm:text-sm font-en text-white outline-none transition"
+                                        >
+                                            <option value="1">Season 01</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-bold text-slate-400 mb-1"
+                                            >Episode or Full Season</label
+                                        >
+                                        <select
+                                            id="episodeSelect"
+                                            onchange="handleEpisodeChange()"
+                                            class="w-full bg-slate-950/90 border border-slate-700 focus:border-cyan-400 rounded-xl px-3 py-2 text-xs sm:text-sm font-en text-white outline-none transition"
+                                        >
+                                            <option value="all">Complete Season</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <p
+                                    id="selectedEpisodeTitlePreview"
+                                    class="text-[11px] text-indigo-300 font-en truncate hidden"
+                                ></p>
+                            </div>
+
+                            <div class="bg-slate-900/90 border border-slate-800/90 rounded-2xl p-4 mb-4">
+                                <label
+                                    class="block text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2"
+                                >
+                                    <span>Search query sent to sites (you can edit it):</span>
+                                    <div class="flex items-center gap-2.5">
+                                        <button
+                                            type="button"
+                                            onclick="sendSearchToQBittorrent()"
+                                            class="px-4 py-2 rounded-xl bg-gradient-to-r from-teal-500 via-emerald-500 to-cyan-500 hover:from-teal-400 hover:via-emerald-400 hover:to-cyan-400 text-slate-950 shadow-lg shadow-teal-500/35 border border-teal-200/70 flex items-center gap-1.5 text-xs sm:text-sm font-extrabold transition hover:-translate-y-0.5 active:scale-95"
+                                        >
+                                            <i data-lucide="search-check" class="w-4 h-4 stroke-[2.5]"></i>
+                                            <span
+                                                >Search in
+                                                <span class="font-en font-black">qBittorrent</span></span
+                                            >
+                                        </button>
+                                        <button
+                                            type="button"
+                                            onclick="copyFinalQuery()"
+                                            class="px-3 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-cyan-300 hover:text-cyan-200 flex items-center gap-1 text-xs font-bold transition active:scale-95"
+                                        >
+                                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                            <span>Copy</span>
+                                        </button>
+                                    </div>
+                                </label>
+                                <input
+                                    type="text"
+                                    id="modalCustomQuery"
+                                    dir="ltr"
+                                    class="w-full bg-slate-950 border border-slate-700/90 focus:border-cyan-400 rounded-xl px-3.5 py-2.5 text-sm font-en font-semibold text-white outline-none mb-3 transition"
+                                />
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <span class="text-[11px] text-slate-500 ml-1">Add Quality:</span>
+                                    <button
+                                        type="button"
+                                        onclick="toggleQualityTag('2160p')"
+                                        class="quality-chip px-2.5 py-1 rounded-lg bg-slate-800/90 hover:bg-indigo-600 text-xs font-en font-semibold text-slate-300 hover:text-white transition active:scale-95"
+                                    >
+                                        2160p 4K
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onclick="toggleQualityTag('REMUX')"
+                                        class="quality-chip px-2.5 py-1 rounded-lg bg-slate-800/90 hover:bg-indigo-600 text-xs font-en font-semibold text-slate-300 hover:text-white transition active:scale-95"
+                                    >
+                                        REMUX
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onclick="toggleQualityTag('1080p')"
+                                        class="quality-chip px-2.5 py-1 rounded-lg bg-slate-800/90 hover:bg-indigo-600 text-xs font-en font-semibold text-slate-300 hover:text-white transition active:scale-95"
+                                    >
+                                        1080p
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onclick="toggleQualityTag('BluRay')"
+                                        class="quality-chip px-2.5 py-1 rounded-lg bg-slate-800/90 hover:bg-indigo-600 text-xs font-en font-semibold text-slate-300 hover:text-white transition active:scale-95"
+                                    >
+                                        BluRay
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onclick="toggleQualityTag('WEB-DL')"
+                                        class="quality-chip px-2.5 py-1 rounded-lg bg-slate-800/90 hover:bg-indigo-600 text-xs font-en font-semibold text-slate-300 hover:text-white transition active:scale-95"
+                                    >
+                                        WEB-DL
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onclick="toggleQualityTag('IMAX')"
+                                        class="quality-chip px-2.5 py-1 rounded-lg bg-slate-800/90 hover:bg-indigo-600 text-xs font-en font-semibold text-slate-300 hover:text-white transition active:scale-95"
+                                    >
+                                        IMAX
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onclick="toggleQualityTag('3D')"
+                                        class="quality-chip px-2.5 py-1 rounded-lg bg-slate-800/90 hover:bg-indigo-600 text-xs font-en font-semibold text-slate-300 hover:text-white transition active:scale-95"
+                                    >
+                                        3D
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div
+                                id="qbitResultsContainer"
+                                class="hidden bg-slate-950/95 border border-cyan-500/40 rounded-2xl p-4 mb-4 space-y-3 shadow-lg shadow-cyan-950/30"
+                            >
+                                <div class="flex items-center justify-between gap-2 flex-wrap">
+                                    <div class="flex items-center gap-2">
+                                        <span
+                                            id="qbitSearchSpinner"
+                                            class="w-3.5 h-3.5 border-2 border-cyan-400/30 border-t-cyan-400 rounded-full animate-spin hidden"
+                                        ></span>
+                                        <h4
+                                            class="text-xs sm:text-sm font-extrabold text-cyan-300 flex items-center gap-1.5"
+                                        >
+                                            <i data-lucide="database" class="w-4 h-4"></i>
+                                            <span>qBittorrent Search Results (Videos Only)</span>
+                                        </h4>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <span
+                                            id="qbitResultsMeta"
+                                            class="text-[11px] text-slate-400 font-semibold"
+                                        ></span>
+                                        <button
+                                            type="button"
+                                            onclick="stopAndHideQbitResults()"
+                                            class="text-xs text-slate-400 hover:text-rose-400 p-1 rounded-lg bg-slate-900"
+                                        >
+                                            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div
+                                    class="bg-slate-900/90 border border-slate-800 rounded-xl p-3 space-y-2.5"
+                                >
+                                    <div class="flex flex-wrap items-center justify-between gap-2">
+                                        <div class="flex flex-wrap items-center gap-1.5">
+                                            <span class="text-[11px] font-bold text-slate-400 ml-1"
+                                                >Quick Filters:</span
+                                            >
+                                            <button
+                                                type="button"
+                                                id="qbitFilter-4k"
+                                                onclick="toggleQbitQualityFilter('4k')"
+                                                class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-bold text-slate-300 transition active:scale-95"
+                                            >
+                                                4K Only
+                                            </button>
+                                            <button
+                                                type="button"
+                                                id="qbitFilter-remux"
+                                                onclick="toggleQbitQualityFilter('remux')"
+                                                class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-bold text-slate-300 transition active:scale-95"
+                                            >
+                                                REMUX Only
+                                            </button>
+                                            <button
+                                                type="button"
+                                                id="qbitFilter-x265"
+                                                onclick="toggleQbitQualityFilter('x265')"
+                                                class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-bold text-slate-300 transition active:scale-95"
+                                            >
+                                                x265 Only
+                                            </button>
+                                            <button
+                                                type="button"
+                                                id="qbitFilter-hdr"
+                                                onclick="toggleQbitQualityFilter('hdr')"
+                                                class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-bold text-slate-300 transition active:scale-95"
+                                            >
+                                                HDR / Dolby Vision
+                                            </button>
+                                        </div>
+                                        <button
+                                            type="button"
+                                            id="qbitResetFiltersBtn"
+                                            onclick="resetQbitSmartFilters()"
+                                            class="hidden text-[11px] text-rose-400 hover:text-rose-300 font-bold"
+                                        >
+                                            Reset Filters
+                                        </button>
+                                    </div>
+
+                                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+                                        <div>
+                                            <label class="block text-[10px] text-slate-400 mb-1"
+                                                >Min File Size (GB)</label
+                                            >
+                                            <input
+                                                type="number"
+                                                id="qbitMinSizeGb"
+                                                min="0"
+                                                step="0.5"
+                                                placeholder="e.g. 2"
+                                                oninput="applyQbitSmartFilters()"
+                                                class="w-full bg-slate-950 border border-slate-700 focus:border-cyan-400 rounded-lg px-2.5 py-1.5 text-xs font-en text-white outline-none"
+                                            />
+                                        </div>
+                                        <div>
+                                            <label class="block text-[10px] text-slate-400 mb-1"
+                                                >Max File Size (GB)</label
+                                            >
+                                            <input
+                                                type="number"
+                                                id="qbitMaxSizeGb"
+                                                min="0"
+                                                step="0.5"
+                                                placeholder="e.g. 80"
+                                                oninput="applyQbitSmartFilters()"
+                                                class="w-full bg-slate-950 border border-slate-700 focus:border-cyan-400 rounded-lg px-2.5 py-1.5 text-xs font-en text-white outline-none"
+                                            />
+                                        </div>
+                                        <div>
+                                            <label class="block text-[10px] text-slate-400 mb-1"
+                                                >Minimum Seeders</label
+                                            >
+                                            <input
+                                                type="number"
+                                                id="qbitMinSeeders"
+                                                min="0"
+                                                step="1"
+                                                placeholder="e.g. 10"
+                                                oninput="applyQbitSmartFilters()"
+                                                class="w-full bg-slate-950 border border-slate-700 focus:border-cyan-400 rounded-lg px-2.5 py-1.5 text-xs font-en text-white outline-none"
+                                            />
+                                        </div>
+                                        <div>
+                                            <label class="block text-[10px] text-slate-400 mb-1"
+                                                >Sort Results</label
+                                            >
+                                            <select
+                                                id="qbitSortBy"
+                                                onchange="applyQbitSmartFilters()"
+                                                class="w-full bg-slate-950 border border-slate-700 focus:border-cyan-400 rounded-lg px-2.5 py-1.5 text-xs text-white outline-none"
+                                            >
+                                                <option value="seeders_desc">Most Seeders</option>
+                                                <option value="size_desc">Largest</option>
+                                                <option value="size_asc">Smallest</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div
+                                    id="qbitResultsList"
+                                    class="space-y-2 max-h-[42vh] overflow-y-auto pr-1"
+                                ></div>
+                            </div>
+
+                            <div>
+                                <div class="flex items-center justify-between mb-2.5">
+                                    <h4 class="text-xs sm:text-sm font-bold text-slate-200">
+                                        Choose a Torrent Site to Search:
+                                    </h4>
+                                    <button
+                                        type="button"
+                                        onclick="openAllActiveSites()"
+                                        class="text-xs bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 px-3 py-1 rounded-lg font-bold flex items-center gap-1.5 transition active:scale-95"
+                                    >
+                                        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                                        <span>Open All Sites</span>
+                                    </button>
+                                </div>
+                                <div
+                                    id="modalSitesGrid"
+                                    class="modal-sites-grid flex items-center gap-2 overflow-x-auto pb-1"
+                                ></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div
+            id="traktEpisodeScopeModal"
+            class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+            onclick="if (event.target === this) closeTraktEpisodeScopeModal();"
+        >
+            <div
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="traktEpisodeScopeTitle"
+                class="glass-heavy border border-slate-700/80 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl animate-modal"
+            >
+                <div class="flex items-start justify-between gap-3 mb-3">
+                    <div>
+                        <h3
+                            id="traktEpisodeScopeTitle"
+                            class="text-base sm:text-lg font-extrabold text-white"
+                        >
+                            Update Watch Status on Trakt
+                        </h3>
+                        <p
+                            id="traktEpisodeScopeEpisode"
+                            dir="ltr"
+                            class="mt-1 text-xs font-en text-cyan-300"
+                        ></p>
+                    </div>
+                    <button
+                        type="button"
+                        onclick="closeTraktEpisodeScopeModal()"
+                        aria-label="Close"
+                        class="p-1.5 rounded-lg bg-slate-800 text-slate-400 hover:text-white transition"
+                    >
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                <p id="traktEpisodeScopeDescription" class="text-xs text-slate-300 leading-relaxed mb-4"></p>
+                <div class="grid gap-2">
+                    <button
+                        type="button"
+                        onclick="chooseTraktEpisodeScope('episode')"
+                        class="w-full px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white text-sm font-bold transition text-right"
+                    >
+                        <span class="block">This Episode Only</span>
+                        <span class="block mt-1 text-[11px] font-normal text-slate-400"
+                            >Change the selected episode's status without affecting other episodes</span
+                        >
+                    </button>
+                    <button
+                        type="button"
+                        onclick="chooseTraktEpisodeScope('all_aired')"
+                        class="w-full px-4 py-3 rounded-xl bg-indigo-600/90 hover:bg-indigo-500 border border-indigo-400/40 text-white text-sm font-bold transition text-right"
+                    >
+                        <span class="block">All aired episodes of the series</span>
+                        <span class="block mt-1 text-[11px] font-normal text-indigo-100/80"
+                            >Includes aired episodes before and after the selected episode</span
+                        >
+                    </button>
+                </div>
+                <div class="flex justify-end mt-4">
+                    <button
+                        type="button"
+                        onclick="closeTraktEpisodeScopeModal()"
+                        class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold transition"
+                    >
+                        Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===================================================================== -->
+
+        <!-- ===================================================================== -->
+        <div
+            id="sitesModal"
+            class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-sm overflow-y-auto"
+        >
+            <div
+                class="glass border border-slate-700/80 rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl my-auto animate-modal"
+            >
+                <div
+                    class="flex items-center justify-between px-5 py-4 border-b border-slate-800 bg-slate-900/70"
+                >
+                    <div class="flex items-center gap-2.5">
+                        <i data-lucide="layers" class="w-5 h-5 text-indigo-400"></i>
+                        <h3 class="text-base sm:text-lg font-bold text-white">
+                            Manage Sites & Local Storage
+                        </h3>
+                    </div>
+                    <button
+                        type="button"
+                        onclick="closeSitesModal()"
+                        class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition"
+                    >
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <div class="p-5 sm:p-6 max-h-[82vh] overflow-y-auto space-y-6">
+                    <div
+                        class="bg-slate-900/95 border border-slate-800 rounded-xl p-4"
+                    >
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="hard-drive" class="w-4 h-4 text-cyan-400"></i>
+                                <span class="text-xs sm:text-sm font-extrabold text-slate-200"
+                                    >Manual Backup & Import</span
+                                >
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button
+                                    type="button"
+                                    onclick="exportBackupJson()"
+                                    class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 text-[11px] font-bold flex items-center gap-1 transition"
+                                >
+                                    <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                                    <span>Export JSON</span>
+                                </button>
+                                <button
+                                    type="button"
+                                    onclick="triggerImportBackupJson()"
+                                    class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 text-[11px] font-bold flex items-center gap-1 transition"
+                                >
+                                    <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                                    <span>Import JSON</span>
+                                </button>
+                                <input
+                                    type="file"
+                                    id="backupFileInput"
+                                    accept="application/json,.json"
+                                    class="hidden"
+                                    onchange="handleBackupFileSelected(event)"
+                                />
+                            </div>
+                        </div>
+                    </div>
+
+                    <form
+                        id="addSiteForm"
+                        onsubmit="handleSaveSite(event)"
+                        class="bg-slate-900/90 border border-slate-800 rounded-xl p-4 space-y-4"
+                    >
+                        <div class="flex items-center justify-between">
+                            <h4 id="formTitle" class="text-sm font-bold text-cyan-400">+ Add Torrent Site</h4>
+                            <button
+                                type="button"
+                                id="cancelEditBtn"
+                                onclick="resetSiteForm()"
+                                class="hidden text-xs text-slate-400 hover:text-white"
+                            >
+                                Cancel Edit
+                            </button>
+                        </div>
+                        <input type="hidden" id="editSiteId" />
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div>
+                                <label class="block text-xs text-slate-400 mb-1">Site Name</label>
+                                <input
+                                    type="text"
+                                    id="siteNameInput"
+                                    required
+                                    placeholder="e.g. 1337x"
+                                    class="w-full bg-slate-950 border border-slate-700 focus:border-indigo-500 rounded-lg px-3 py-2 text-sm text-white outline-none"
+                                />
+                            </div>
+                            <div>
+                                <label class="block text-xs text-slate-400 mb-1">Category</label>
+                                <select
+                                    id="siteTagInput"
+                                    class="w-full bg-slate-950 border border-slate-700 focus:border-indigo-500 rounded-lg px-3 py-2 text-sm text-white outline-none"
+                                >
+                                    <option value="General / Movies">General / Movies</option>
+                                    <option value="4K / High Quality">4K / High Quality</option>
+                                    <option value="TV Shows">TV Shows</option>
+                                    <option value="Games & Software">Games & Software</option>
+                                    <option value="Private">Private</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs text-slate-400 mb-1">Card Color</label>
+                                <select
+                                    id="siteColorInput"
+                                    class="w-full bg-slate-950 border border-slate-700 focus:border-indigo-500 rounded-lg px-3 py-2 text-sm text-white outline-none"
+                                >
+                                    <option value="indigo">Indigo</option>
+                                    <option value="cyan">Cyan</option>
+                                    <option value="emerald">Emerald</option>
+                                    <option value="amber">Amber</option>
+                                    <option value="rose">Rose</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs text-slate-400 mb-1">
+                                Search URL (use
+                                <code class="text-amber-400 font-en bg-slate-800 px-1.5 py-0.5 rounded"
+                                    >{query}</code
+                                >
+                                as the search term placeholder)
+                            </label>
+                            <input
+                                type="url"
+                                id="siteUrlInput"
+                                dir="ltr"
+                                required
+                                placeholder="https://1337x.to/search/{query}/1/"
+                                class="w-full bg-slate-950 border border-slate-700 focus:border-indigo-500 rounded-lg px-3 py-2 text-sm font-en text-white outline-none"
+                            />
+                        </div>
+
+                        <div class="flex justify-end">
+                            <button
+                                type="submit"
+                                id="saveSiteBtn"
+                                class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold transition"
+                            >
+                                Save Site
+                            </button>
+                        </div>
+                    </form>
+
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <h4 class="text-sm font-bold text-slate-200">Currently Saved Sites</h4>
+                            <button
+                                type="button"
+                                onclick="restoreDefaultSites()"
+                                class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-950 text-xs text-slate-400 hover:text-rose-300 transition"
+                            >
+                                Restore Defaults
+                            </button>
+                        </div>
+                        <div id="manageSitesList" class="space-y-2.5"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===================================================================== -->
+
+        <!-- ===================================================================== -->
+        <div
+            id="settingsModal"
+            class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+        >
+            <div
+                class="glass border border-slate-700/80 rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl animate-modal"
+            >
+                <div
+                    class="flex items-center justify-between px-5 py-4 border-b border-slate-800 bg-slate-900/70"
+                >
+                    <h3 class="text-base font-bold text-white flex items-center gap-2">
+                        <i data-lucide="key-round" class="w-5 h-5 text-amber-400"></i>
+                        <span>TMDB API Settings</span>
+                    </h3>
+                    <button
+                        type="button"
+                        onclick="closeSettingsModal()"
+                        class="p-1.5 rounded-lg bg-slate-800 text-slate-400 hover:text-white"
+                    >
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+                <div class="p-5 space-y-4">
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        Enter your own TMDB API key to use recommendations, streaming, IMDb, and Rotten
+                        Tomatoes.
+                    </p>
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1.5">TMDB API Key (v3 auth)</label>
+                        <input
+                            type="text"
+                            id="tmdbKeyInput"
+                            dir="ltr"
+                            placeholder="Enter your TMDB API key..."
+                            class="w-full bg-slate-950 border border-slate-700 focus:border-amber-500 rounded-xl px-3.5 py-2.5 text-sm font-en text-white outline-none"
+                        />
+                    </div>
+                    <div class="flex items-center justify-end gap-2 pt-2">
+                        <button
+                            type="button"
+                            onclick="clearTmdbKey()"
+                            class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 font-semibold"
+                        >
+                            Remove Key
+                        </button>
+                        <button
+                            type="button"
+                            onclick="saveTmdbKey()"
+                            class="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-bold transition"
+                        >
+                            Save & Enable
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===================================================================== -->
+
+        <!-- ===================================================================== -->
+        <div
+            id="directSearchModal"
+            class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+        >
+            <div
+                class="glass border border-slate-700/80 rounded-2xl max-w-xl w-full overflow-hidden shadow-2xl animate-modal"
+            >
+                <div
+                    class="flex items-center justify-between px-5 py-4 border-b border-slate-800 bg-slate-900/70"
+                >
+                    <h3 class="text-base font-bold text-white flex items-center gap-2">
+                        <i data-lucide="zap" class="w-5 h-5 text-amber-400"></i>
+                        <span>Search Torrent Sites Directly</span>
+                    </h3>
+                    <button
+                        type="button"
+                        onclick="closeDirectSearchModal()"
+                        class="p-1.5 rounded-lg bg-slate-800 text-slate-400 hover:text-white"
+                    >
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+                <div class="p-5 space-y-4">
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1.5"
+                            >Enter a game, software, or movie title:</label
+                        >
+                        <input
+                            type="text"
+                            id="directQueryInput"
+                            dir="ltr"
+                            placeholder="e.g. Cyberpunk 2077 or Dune..."
+                            class="w-full bg-slate-950 border border-slate-700 focus:border-indigo-500 rounded-xl px-4 py-3 text-sm font-en text-white outline-none"
+                        />
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-slate-300">Choose a Site:</span>
+                        <button
+                            type="button"
+                            onclick="launchAllDirect()"
+                            class="text-xs text-amber-400 hover:text-amber-300 font-bold flex items-center gap-1"
+                        >
+                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                            <span>Open on All Sites</span>
+                        </button>
+                    </div>
+                    <div
+                        id="directSitesGrid"
+                        class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-60 overflow-y-auto"
+                    ></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===================================================================== -->
+
+        <!-- ===================================================================== -->
+        <div
+            id="qbitModal"
+            class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+        >
+            <div
+                class="glass border border-slate-700/80 rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl animate-modal"
+            >
+                <div
+                    class="flex items-center justify-between px-5 py-4 border-b border-slate-800 bg-slate-900/70"
+                >
+                    <h3 class="text-base font-bold text-white flex items-center gap-2">
+                        <i data-lucide="download-cloud" class="w-5 h-5 text-cyan-400"></i>
+                        <span>Connect Search to qBittorrent (Web UI)</span>
+                    </h3>
+                    <button
+                        type="button"
+                        onclick="closeQbitModal()"
+                        class="p-1.5 rounded-lg bg-slate-800 text-slate-400 hover:text-white"
+                    >
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+                <div class="p-5 space-y-4">
+                    <div
+                        class="flex items-center justify-between bg-slate-900/90 border border-slate-800 rounded-xl px-3.5 py-2.5"
+                    >
+                        <span class="text-xs font-bold text-slate-200">Enable sending to qBittorrent</span>
+                        <input
+                            type="checkbox"
+                            id="qbitEnabledInput"
+                            class="w-4 h-4 rounded accent-cyan-500 cursor-pointer"
+                        />
+                    </div>
+
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">qBittorrent Web UI URL</label>
+                        <input
+                            type="url"
+                            id="qbitUrlInput"
+                            dir="ltr"
+                            placeholder="http://127.0.0.1:8080"
+                            class="w-full bg-slate-950 border border-slate-700 focus:border-cyan-500 rounded-xl px-3.5 py-2.5 text-sm font-en text-white outline-none"
+                        />
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs text-slate-400 mb-1">Username</label>
+                            <input
+                                type="text"
+                                id="qbitUserInput"
+                                dir="ltr"
+                                placeholder="admin"
+                                class="w-full bg-slate-950 border border-slate-700 focus:border-cyan-500 rounded-xl px-3 py-2 text-sm font-en text-white outline-none"
+                            />
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-400 mb-1">Password</label>
+                            <input
+                                type="password"
+                                id="qbitPassInput"
+                                dir="ltr"
+                                placeholder="••••••••"
+                                class="w-full bg-slate-950 border border-slate-700 focus:border-cyan-500 rounded-xl px-3 py-2 text-sm font-en text-white outline-none"
+                            />
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between pt-2 gap-2">
+                        <button
+                            type="button"
+                            onclick="openQbitWebUi()"
+                            class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs text-cyan-300 font-bold flex items-center gap-1.5 transition"
+                        >
+                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                            <span>Open qBittorrent Web UI</span>
+                        </button>
+                        <button
+                            type="button"
+                            onclick="saveQbitSettings()"
+                            class="px-5 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs sm:text-sm font-bold transition"
+                        >
+                            Save Settings
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div
+            id="autoDownloadSettingsModal"
+            class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm"
+        >
+            <div
+                class="glass border border-cyan-500/30 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl"
+            >
+                <div
+                    class="flex items-center justify-between px-5 py-4 border-b border-slate-800 bg-slate-900/70"
+                >
+                    <h3 class="text-base font-bold text-white flex items-center gap-2">
+                        <i data-lucide="settings-2" class="w-5 h-5 text-cyan-400"></i>
+                        <span>Auto Search & Download Settings</span>
+                    </h3>
+                    <button
+                        type="button"
+                        onclick="closeAutoDownloadSettings()"
+                        class="p-1.5 rounded-lg bg-slate-800 text-slate-400 hover:text-white"
+                    >
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+                <div class="p-5 space-y-4">
+                    <div>
+                        <label class="block text-xs text-slate-300 font-bold mb-1.5">Mode</label>
+                        <select
+                            id="autoDownloadModeInput"
+                            class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white"
+                        >
+                            <option value="off">Disable Feature</option>
+                            <option value="confirm">Search Automatically; Confirm Before Adding</option>
+                            <option value="automatic">Search and Add Automatically</option>
+                        </select>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-3">
+                        <section class="rounded-xl border border-cyan-500/25 bg-slate-900/70 p-3 space-y-3">
+                            <h4 class="text-sm font-extrabold text-cyan-300">TV Shows</h4>
+                            <div>
+                                <label class="block text-[11px] text-slate-400 mb-1"
+                                    >Minimum Resolution</label
+                                >
+                                <select
+                                    id="seriesDownloadResolution"
+                                    class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white"
+                                >
+                                    <option value="2160p">4K / 2160p or Higher</option>
+                                    <option value="1080p">1080p or Higher</option>
+                                    <option value="720p">720p or Higher</option>
+                                    <option value="any">Any Resolution</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] text-slate-400 mb-1"
+                                    >Accepted Audio Formats (Match Any)</label
+                                >
+                                <input
+                                    id="seriesDownloadAudio"
+                                    type="text"
+                                    list="audioKeywordOptions"
+                                    placeholder="e.g. DDP, AAC, Dual Audio"
+                                    class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white"
+                                />
+                            </div>
+                            <div>
+                                <label class="block text-[11px] text-slate-400 mb-1"
+                                    >Required Subtitle Keywords (All Must Match)</label
+                                >
+                                <input
+                                    id="seriesDownloadSubs"
+                                    type="text"
+                                    list="subtitleKeywordOptions"
+                                    placeholder="e.g. Arabic, Multi-Sub"
+                                    class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white"
+                                />
+                            </div>
+                            <div>
+                                <label class="block text-[11px] text-slate-400 mb-1"
+                                    >Preferred qBittorrent Search Engines, in Order</label
+                                >
+                                <input
+                                    id="seriesDownloadSites"
+                                    type="text"
+                                    placeholder="e.g. 1337x, EZTV"
+                                    class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white"
+                                />
+                            </div>
+                        </section>
+                        <section
+                            class="rounded-xl border border-fuchsia-500/25 bg-slate-900/70 p-3 space-y-3"
+                        >
+                            <h4 class="text-sm font-extrabold text-fuchsia-300">Anime</h4>
+                            <div>
+                                <label class="block text-[11px] text-slate-400 mb-1"
+                                    >Minimum Resolution</label
+                                >
+                                <select
+                                    id="animeDownloadResolution"
+                                    class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white"
+                                >
+                                    <option value="2160p">4K / 2160p or Higher</option>
+                                    <option value="1080p">1080p or Higher</option>
+                                    <option value="720p">720p or Higher</option>
+                                    <option value="any">Any Resolution</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] text-slate-400 mb-1"
+                                    >Accepted Audio Formats (Match Any)</label
+                                >
+                                <input
+                                    id="animeDownloadAudio"
+                                    type="text"
+                                    list="audioKeywordOptions"
+                                    placeholder="e.g. Japanese, AAC"
+                                    class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white"
+                                />
+                            </div>
+                            <div>
+                                <label class="block text-[11px] text-slate-400 mb-1"
+                                    >Required Subtitle Keywords (All Must Match)</label
+                                >
+                                <input
+                                    id="animeDownloadSubs"
+                                    type="text"
+                                    list="subtitleKeywordOptions"
+                                    placeholder="e.g. Arabic, Multi-Sub"
+                                    class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white"
+                                />
+                            </div>
+                            <div>
+                                <label class="block text-[11px] text-slate-400 mb-1"
+                                    >Preferred qBittorrent Search Engines, in Order</label
+                                >
+                                <input
+                                    id="animeDownloadSites"
+                                    type="text"
+                                    placeholder="e.g. Nyaa, AnimeTosho"
+                                    class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white"
+                                />
+                            </div>
+                        </section>
+                    </div>
+                    <p
+                        class="text-[11px] leading-relaxed text-amber-200/90 bg-amber-950/25 border border-amber-500/20 rounded-lg p-2.5"
+                    >
+                        Automatic search runs while the app is open and uses enabled qBittorrent search
+                        engines. Audio, subtitles, and resolution are inferred from the release name and
+                        cannot be guaranteed if they are not listed.
+                    </p>
+                    <datalist id="audioKeywordOptions">
+                        <option value="AAC"></option>
+                        <option value="AC3"></option>
+                        <option value="DDP"></option>
+                        <option value="DTS"></option>
+                        <option value="TrueHD"></option>
+                        <option value="Atmos"></option>
+                        <option value="Dual Audio"></option>
+                        <option value="Japanese"></option>
+                        <option value="English"></option>
+                    </datalist>
+                    <datalist id="subtitleKeywordOptions">
+                        <option value="Arabic"></option>
+                        <option value="Multi-Sub"></option>
+                        <option value="MultiSubs"></option>
+                        <option value="Dual-Subs"></option>
+                        <option value="English"></option>
+                        <option value="Subbed"></option>
+                    </datalist>
+                    <div class="flex justify-end gap-2">
+                        <button
+                            type="button"
+                            onclick="closeAutoDownloadSettings()"
+                            class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold"
+                        >
+                            Cancel
+                        </button>
+                        <button
+                            type="button"
+                            onclick="saveAutoDownloadSettings()"
+                            class="px-5 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-extrabold"
+                        >
+                            Save Settings
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===================================================================== -->
+
+        <!-- ===================================================================== -->
+        <div
+            id="seeAllModal"
+            class="fixed inset-0 z-50 hidden items-center justify-center p-2 sm:p-3 bg-black/85 backdrop-blur-md overflow-hidden"
+        >
+            <div
+                class="glass-heavy border border-slate-700/80 rounded-2xl w-[98vw] max-w-[98vw] h-[94vh] max-h-[94vh] flex flex-col overflow-hidden shadow-2xl animate-modal"
+            >
+                <div
+                    class="flex items-center justify-between px-5 sm:px-7 py-4 border-b border-slate-800 bg-slate-950/75 shrink-0"
+                >
+                    <div class="flex items-center gap-2.5">
+                        <div
+                            class="w-1.5 h-6 rounded-full bg-gradient-to-b from-cyan-400 to-indigo-500"
+                        ></div>
+                        <h3 id="seeAllModalTitle" class="text-base sm:text-xl font-extrabold text-white">
+                            All Items
+                        </h3>
+                        <span
+                            id="seeAllModalCount"
+                            class="text-xs px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 font-semibold"
+                        ></span>
+                    </div>
+                    <button
+                        type="button"
+                        onclick="closeSeeAllModal()"
+                        class="p-2 rounded-xl bg-slate-800 hover:bg-rose-500/20 hover:text-rose-400 text-slate-400 transition"
+                    >
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+                <div
+                    id="seeAllGrid"
+                    class="p-5 sm:p-7 flex-1 overflow-y-auto grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-5 sm:gap-6 auto-rows-max"
+                ></div>
+            </div>
+        </div>
+
+        <!-- ===================================================================== -->
+
+        <!-- ===================================================================== -->
+        <div
+            id="traktModal"
+            class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+        >
+            <div
+                class="glass border border-slate-700/80 rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl animate-modal"
+            >
+                <div
+                    class="flex items-center justify-between px-5 py-4 border-b border-slate-800 bg-slate-900/70"
+                >
+                    <h3 class="text-base font-bold text-white flex items-center gap-2">
+                        <i data-lucide="calendar-days" class="w-5 h-5 text-purple-400"></i>
+                        <span>Connect a Trakt Account to View Calendar</span>
+                    </h3>
+                    <button
+                        type="button"
+                        onclick="closeTraktModal()"
+                        class="p-1.5 rounded-lg bg-slate-800 text-slate-400 hover:text-white"
+                    >
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+                <div class="p-5 space-y-4 max-h-[82vh] overflow-y-auto">
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        Enter your <span class="font-en text-purple-300 font-bold">Client ID</span>, then use
+                        <span class="text-emerald-300 font-bold"
+                            >Connect with Activation Code (Device Code)</span
+                        >
+                        to avoid restrictions <span class="font-en text-amber-300">localhost</span> and
+                        retrieve
+                        <span class="font-en text-purple-300 font-bold">Access Token</span> automatically.
+                    </p>
+
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">Trakt Client ID</label>
+                        <input
+                            type="text"
+                            id="traktClientIdInput"
+                            dir="ltr"
+                            placeholder="Enter your Trakt Client ID..."
+                            class="w-full bg-slate-950 border border-slate-700 focus:border-purple-500 rounded-xl px-3.5 py-2.5 text-sm font-en text-white outline-none"
+                        />
+                    </div>
+
+                    <div class="bg-slate-900/80 border border-purple-500/30 rounded-xl p-3 space-y-2.5">
+                        <div class="flex items-center justify-between gap-2 flex-wrap">
+                            <span class="text-xs font-bold text-purple-200"
+                                >Quick Device Code Connection (No Redirect URI)</span
+                            >
+                            <button
+                                type="button"
+                                onclick="startTraktDeviceFlow()"
+                                class="px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 text-xs font-extrabold flex items-center gap-1.5 transition active:scale-95"
+                            >
+                                <i data-lucide="key-round" class="w-3.5 h-3.5"></i>
+                                <span>Generate Activation Code</span>
+                            </button>
+                        </div>
+
+                        <div
+                            id="traktDeviceFlowBox"
+                            class="hidden bg-slate-950/95 border border-emerald-500/30 rounded-lg p-3 space-y-2"
+                        >
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-[11px] text-slate-400">Activation Code (User Code):</span>
+                                <span
+                                    id="traktDeviceUserCode"
+                                    dir="ltr"
+                                    class="px-2.5 py-1 rounded bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-en text-sm font-extrabold tracking-widest"
+                                ></span>
+                            </div>
+                            <p class="text-[11px] text-slate-300 leading-relaxed">
+                                Open the activation page, enter the code above, then click
+                                <strong class="text-cyan-300">Confirm Activation & Get Token</strong>:
+                            </p>
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <a
+                                    id="traktDeviceVerifyLink"
+                                    href="https://auth.trakt.tv/activate"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 text-[11px] font-bold flex items-center gap-1 transition"
+                                >
+                                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                                    <span>Open auth.trakt.tv/activate</span>
+                                </a>
+                                <button
+                                    type="button"
+                                    onclick="pollTraktDeviceTokenOnce(true)"
+                                    class="px-3 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-[11px] font-extrabold transition active:scale-95"
+                                >
+                                    Confirm Activation & Get Token
+                                </button>
+                            </div>
+                            <p id="traktDeviceStatusText" class="text-[11px] text-amber-300"></p>
+                        </div>
+
+                        <div
+                            class="pt-1 border-t border-slate-800/80 flex items-center justify-between gap-2 flex-wrap"
+                        >
+                            <span class="text-[11px] text-slate-400"
+                                >Or try OAuth PKCE (requires an HTTPS URL):</span
+                            >
+                            <button
+                                type="button"
+                                onclick="startTraktPkceLogin()"
+                                class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-purple-600 text-purple-200 hover:text-white text-[11px] font-bold transition"
+                            >
+                                PKCE Login
+                            </button>
+                        </div>
+                        <p
+                            id="traktCurrentRedirectUri"
+                            dir="ltr"
+                            class="font-en text-[10px] text-slate-500 break-all text-left hidden"
+                        ></p>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1"
+                            >Trakt Access Token (Bearer Token)</label
+                        >
+                        <input
+                            type="text"
+                            id="traktAccessTokenInput"
+                            dir="ltr"
+                            placeholder="Shown after activation, or paste your token here..."
+                            class="w-full bg-slate-950 border border-slate-700 focus:border-purple-500 rounded-xl px-3.5 py-2.5 text-sm font-en text-white outline-none"
+                        />
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs text-slate-400 mb-1"
+                                >Start Date / From (Optional)</label
+                            >
+                            <input
+                                type="date"
+                                id="traktStartDateInput"
+                                dir="ltr"
+                                class="w-full bg-slate-950 border border-slate-700 focus:border-purple-500 rounded-xl px-3 py-2 text-xs font-en text-white outline-none"
+                            />
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-400 mb-1">Displayed Range</label>
+                            <select
+                                id="traktDaysInput"
+                                onchange="toggleTraktCustomDateRange()"
+                                class="w-full bg-slate-950 border border-slate-700 focus:border-purple-500 rounded-xl px-3 py-2 text-xs font-en text-white outline-none"
+                            >
+                                <option value="7">7 Days</option>
+                                <option value="14">14 Days</option>
+                                <option value="21">21 Days</option>
+                                <option value="30">30 Days</option>
+                                <option value="custom">Open / Custom Date</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div id="traktCustomDateRange" class="hidden">
+                        <label class="block text-xs text-slate-400 mb-1">To Date</label>
+                        <input
+                            type="date"
+                            id="traktEndDateInput"
+                            dir="ltr"
+                            class="w-full bg-slate-950 border border-slate-700 focus:border-purple-500 rounded-xl px-3 py-2 text-xs font-en text-white outline-none"
+                        />
+                        <p class="mt-1 text-[10px] text-slate-500">
+                            Choose a start and end date, up to one year. Ranges longer than 30 days require
+                            manual refreshes.
+                        </p>
+                    </div>
+
+                    <div class="flex items-center justify-between pt-2 gap-2 flex-wrap">
+                        <button
+                            type="button"
+                            onclick="clearTraktSettings()"
+                            class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs text-rose-300 font-bold transition"
+                        >
+                            Clear Connection
+                        </button>
+                        <div class="flex items-center gap-2">
+                            <button
+                                type="button"
+                                onclick="saveTraktSettings(false)"
+                                class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs sm:text-sm text-white font-bold transition"
+                            >
+                                Save
+                            </button>
+                            <button
+                                type="button"
+                                onclick="saveTraktSettings(true)"
+                                class="px-5 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs sm:text-sm font-bold transition"
+                            >
+                                Save & View Calendar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div
+            id="toast"
+            class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-slate-900 border border-indigo-500/50 text-white text-xs sm:text-sm font-semibold shadow-2xl"
+        >
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+            <span id="toastMessage">Done</span>
+        </div>
+
+        <script src="assets/js/00-script-loader.js"></script>
+    </body>
 </html>

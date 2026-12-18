@@ -1,0 +1,164 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Cairo:wght@400;600;700;800;900&family=Poppins:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&family=Montserrat:wght@400;600;700;800&family=Almarai:wght@400;700;800&family=Space+Grotesk:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Outfit:wght@400;600;700;800&family=Noto+Sans+Arabic:wght@400;600;700;800&display=swap");
+
+/* themes.css - TorrentHub PRO creative dark themes (9) */
+
+/* Cinema (افتراضي) */
+:root,
+:root[data-theme="cinema"] {
+    --bg: #0a0805;
+    --surface: #16120b;
+    --surface-2: #211a10;
+    --border: #3d2e14;
+    --text: #f7edd6;
+    --text-muted: #b8a57a;
+    --accent: #e8b84a;
+    --glow: #e8b84a;
+    --glass: rgba(22, 18, 11, 0.78);
+    --glass-heavy: rgba(10, 8, 5, 0.94);
+}
+/* Black (جديد) */
+:root[data-theme="black"] {
+    --bg: #000000;
+    --surface: #0a0a0a;
+    --surface-2: #141414;
+    --border: #262626;
+    --text: #f5f5f5;
+    --text-muted: #a3a3a3;
+    --accent: #ffffff;
+    --glow: #525252;
+    --glass: rgba(10, 10, 10, 0.8);
+    --glass-heavy: rgba(0, 0, 0, 0.95);
+}
+:root[data-theme="neon"] {
+    --bg: #0a0716;
+    --surface: #140e2a;
+    --surface-2: #1d1538;
+    --border: #3a1f6b;
+    --text: #e0f7ff;
+    --text-muted: #8ea2d6;
+    --accent: #ff3ea5;
+    --glow: #00e5ff;
+    --glass: rgba(20, 14, 42, 0.74);
+    --glass-heavy: rgba(10, 7, 22, 0.94);
+}
+:root[data-theme="noir"] {
+    --bg: #0b0b0c;
+    --surface: #151516;
+    --surface-2: #1e1e20;
+    --border: #34343a;
+    --text: #ededf0;
+    --text-muted: #8e8e96;
+    --accent: #d4d4d8;
+    --glow: #71717a;
+    --glass: rgba(21, 21, 22, 0.8);
+    --glass-heavy: rgba(11, 11, 12, 0.95);
+}
+:root[data-theme="retro"] {
+    --bg: #120a1f;
+    --surface: #1f1233;
+    --surface-2: #2a1a45;
+    --border: #5b2d7a;
+    --text: #fff1e6;
+    --text-muted: #e9b8ff;
+    --accent: #ff8a3d;
+    --glow: #2ec4b6;
+    --glass: rgba(31, 18, 51, 0.74);
+    --glass-heavy: rgba(18, 10, 31, 0.94);
+}
+:root[data-theme="aurora"] {
+    --bg: #031a17;
+    --surface: #06302b;
+    --surface-2: #0a3f38;
+    --border: #1b6b5f;
+    --text: #e6fff8;
+    --text-muted: #7fd8c4;
+    --accent: #5eead4;
+    --glow: #a78bfa;
+    --glass: rgba(6, 48, 43, 0.72);
+    --glass-heavy: rgba(3, 26, 23, 0.94);
+}
+:root[data-theme="sunset"] {
+    --bg: #1a0b1f;
+    --surface: #2a1230;
+    --surface-2: #381a40;
+    --border: #6b2d5c;
+    --text: #fff0f5;
+    --text-muted: #f0a6c8;
+    --accent: #ff7e5f;
+    --glow: #feb47b;
+    --glass: rgba(42, 18, 48, 0.74);
+    --glass-heavy: rgba(26, 11, 31, 0.94);
+}
+:root[data-theme="ember"] {
+    --bg: #100504;
+    --surface: #1f0c09;
+    --surface-2: #2b110c;
+    --border: #5a2418;
+    --text: #fff3ec;
+    --text-muted: #f5a38a;
+    --accent: #ff5722;
+    --glow: #ffb300;
+    --glass: rgba(31, 12, 9, 0.76);
+    --glass-heavy: rgba(16, 5, 4, 0.95);
+}
+:root[data-theme="glacier"] {
+    --bg: #05111c;
+    --surface: #0b1f30;
+    --surface-2: #102a40;
+    --border: #1f4a6b;
+    --text: #eaf6ff;
+    --text-muted: #8fc3e8;
+    --accent: #38bdf8;
+    --glow: #c4b5fd;
+    --glass: rgba(11, 31, 48, 0.74);
+    --glass-heavy: rgba(5, 17, 28, 0.94);
+}
+/* ثيمات جديدة */
+:root[data-theme="midnight-blue"] {
+    --bg: #050a1f;
+    --surface: #0b1433;
+    --surface-2: #111c46;
+    --border: #1f2f6b;
+    --text: #e6ecff;
+    --text-muted: #8fa3dd;
+    --accent: #6366f1;
+    --glow: #38bdf8;
+    --glass: rgba(11, 20, 51, 0.74);
+    --glass-heavy: rgba(5, 10, 31, 0.94);
+}
+:root[data-theme="graphite"] {
+    --bg: #101113;
+    --surface: #1a1c1f;
+    --surface-2: #24272b;
+    --border: #3a3e44;
+    --text: #f0f1f3;
+    --text-muted: #9aa0a8;
+    --accent: #a3e635;
+    --glow: #a3e635;
+    --glass: rgba(26, 28, 31, 0.78);
+    --glass-heavy: rgba(16, 17, 19, 0.95);
+}
+:root[data-theme="midnight-rose"] {
+    --bg: #12060c;
+    --surface: #210c17;
+    --surface-2: #2d1222;
+    --border: #5a1e3e;
+    --text: #fdeef5;
+    --text-muted: #f3a1c4;
+    --accent: #f43f5e;
+    --glow: #fb7185;
+    --glass: rgba(33, 12, 23, 0.74);
+    --glass-heavy: rgba(18, 6, 12, 0.94);
+}
+:root[data-theme="deep-teal"] {
+    --bg: #021312;
+    --surface: #062623;
+    --surface-2: #0a3530;
+    --border: #155e56;
+    --text: #e8fffb;
+    --text-muted: #7fd6c9;
+    --accent: #2dd4bf;
+    --glow: #facc15;
+    --glass: rgba(6, 38, 35, 0.72);
+    --glass-heavy: rgba(2, 19, 18, 0.94);
+}

@@ -1,0 +1,17 @@
+html[dir="rtl"] body {
+    font-family: Cairo, Inter, sans-serif;
+}
+html[dir="rtl"] #featuredContent {
+    align-self: flex-end;
+}
+
+html[dir="rtl"] [dir="ltr"],
+html[dir="rtl"] .font-en {
+    direction: ltr;
+    unicode-bidi: isolate;
+}
+
+html[dir="rtl"] input[dir="ltr"],
+html[dir="rtl"] input[dir="ltr"]::placeholder {
+    text-align: left;
+}

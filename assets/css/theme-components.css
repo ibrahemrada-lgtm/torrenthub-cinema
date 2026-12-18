@@ -1,0 +1,425 @@
+/* الخلفية والزجاج */
+:root[data-theme] body {
+    background-color: var(--bg) !important;
+    color: var(--text) !important;
+    background-image:
+        radial-gradient(
+            circle at 12% 10%,
+            color-mix(in srgb, var(--glow) 16%, transparent) 0%,
+            transparent 38%
+        ),
+        radial-gradient(
+            circle at 88% 18%,
+            color-mix(in srgb, var(--accent) 12%, transparent) 0%,
+            transparent 42%
+        ) !important;
+}
+:root[data-theme] .bg-slate-950 {
+    background-color: var(--bg) !important;
+}
+:root[data-theme] .bg-slate-900,
+:root[data-theme] .bg-slate-900\/90,
+:root[data-theme] .bg-slate-900\/95,
+:root[data-theme] .bg-slate-900\/80,
+:root[data-theme] .bg-slate-900\/70,
+:root[data-theme] .bg-slate-900\/55,
+:root[data-theme] .bg-slate-900\/45 {
+    background-color: var(--surface) !important;
+}
+:root[data-theme] .bg-slate-800,
+:root[data-theme] .bg-slate-800\/90,
+:root[data-theme] .bg-slate-800\/80,
+:root[data-theme] .bg-slate-800\/70 {
+    background-color: var(--surface-2) !important;
+}
+:root[data-theme] .glass {
+    background: var(--glass) !important;
+}
+:root[data-theme] .glass-heavy {
+    background: var(--glass-heavy) !important;
+}
+:root[data-theme] .site-header {
+    background-color: var(--glass) !important;
+    background-image: none !important;
+    border-bottom-color: var(--border) !important;
+}
+:root[data-theme] .site-brand {
+    background: var(--surface) !important;
+    border-color: var(--border) !important;
+}
+:root[data-theme] section.glass,
+:root[data-theme] .glass.rounded-2xl {
+    background: var(--glass) !important;
+}
+
+/* الحدود */
+:root[data-theme] .border-slate-700,
+:root[data-theme] .border-slate-800,
+:root[data-theme] .border-slate-700\/80,
+:root[data-theme] .border-slate-700\/90,
+:root[data-theme] .border-slate-800\/90,
+:root[data-theme] .border-slate-800\/80 {
+    border-color: var(--border) !important;
+}
+
+/* النصوص */
+:root[data-theme] .text-slate-100,
+:root[data-theme] .text-slate-200,
+:root[data-theme] .text-slate-300 {
+    color: var(--text) !important;
+}
+:root[data-theme] .text-slate-400,
+:root[data-theme] .text-slate-500 {
+    color: var(--text-muted) !important;
+}
+:root[data-theme] h2:not(.bg-clip-text),
+:root[data-theme] h3:not(.bg-clip-text),
+:root[data-theme] h4:not(.bg-clip-text) {
+    color: var(--text) !important;
+}
+
+/* لون التمييز: الأصناف السماوية تتحول للون الثيم */
+:root[data-theme] .text-cyan-200,
+:root[data-theme] .text-cyan-300,
+:root[data-theme] .text-cyan-400 {
+    color: var(--accent) !important;
+}
+
+/* الحقول */
+:root[data-theme] input,
+:root[data-theme] select,
+:root[data-theme] textarea {
+    color: var(--text) !important;
+}
+:root[data-theme] input::placeholder {
+    color: var(--text-muted) !important;
+}
+
+/* الخطوط: تُحدَّد من المتغيرين --font-en و--font-ar */
+:root {
+    --font-en: "Inter", sans-serif;
+    --font-ar: "Cairo", sans-serif;
+}
+body,
+.font-en,
+.font-en * {
+    font-family: var(--font-en), var(--font-ar), sans-serif !important;
+}
+html[dir="rtl"] body {
+    font-family: var(--font-ar), var(--font-en), sans-serif !important;
+}
+
+/* تصغير قوائم الثيم والخط في الشريط العلوي */
+#themeSelect,
+#fontSelect {
+    max-width: 7.5rem !important;
+    padding-inline: 0.5rem !important;
+    font-size: 0.7rem !important;
+}
+@media (max-width: 1199px) {
+    #themeSelect,
+    #fontSelect {
+        max-width: 5.5rem !important;
+    }
+}
+@media (max-width: 639px) {
+    #themeSelect,
+    #fontSelect {
+        max-width: 4.5rem !important;
+    }
+}
+
+/* زيادة المسافة بين أقسام البوسترات */
+#postersGrid > section {
+    margin-bottom: 1.5rem !important;
+}
+/* تصغير شعار الشريط العلوي */
+.site-brand {
+    padding: 0.25rem 0.5rem !important;
+    gap: 0.4rem !important;
+}
+.site-brand > div:first-child {
+    width: 1.75rem !important;
+    height: 1.75rem !important;
+}
+.site-brand h1 {
+    font-size: 0.95rem !important;
+}
+/* نافذة الإعدادات المجمعة */
+#prefsBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 2.25rem;
+    gap: 0.4rem;
+    padding: 0 0.65rem;
+    border-radius: 0.75rem;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 0.7rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+}
+#prefsPanel {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    right: 0;
+    margin-top: 0.5rem;
+    z-index: 80;
+    display: none;
+    min-width: 14rem;
+    padding: 0.75rem;
+    border-radius: 1rem;
+    background: var(--glass-heavy);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    flex-direction: column;
+    gap: 0.6rem;
+}
+#prefsPanel.open {
+    display: flex;
+}
+#prefsPanel #languageToggle {
+    width: 100%;
+    min-height: 2.25rem;
+    justify-content: center;
+    border-radius: 0.6rem;
+    background: var(--surface-2) !important;
+    border: 1px solid var(--border) !important;
+    color: var(--text) !important;
+}
+#prefsPanel label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--text-muted);
+}
+#prefsPanel select {
+    width: 100%;
+    padding: 0.45rem 0.6rem;
+    border-radius: 0.6rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 0.8rem;
+    cursor: pointer;
+    outline: none;
+}
+/* زر البحث الرئيسي يتبع لون الثيم */
+main section.glass button.bg-gradient-to-r {
+    background-image: linear-gradient(to right, var(--accent), var(--glow)) !important;
+    color: var(--bg) !important;
+    box-shadow: 0 8px 24px color-mix(in srgb, var(--accent) 25%, transparent) !important;
+}
+main section.glass button.bg-gradient-to-r:hover {
+    background-image: linear-gradient(to right, var(--accent), var(--glow)) !important;
+    filter: brightness(1.1);
+}
+
+#featuredMoreInfo {
+    background: linear-gradient(120deg, var(--accent), var(--glow)) !important;
+    color: var(--bg) !important;
+    border: 1px solid color-mix(in srgb, var(--accent) 70%, var(--border));
+    box-shadow: 0 10px 28px color-mix(in srgb, var(--accent) 28%, transparent) !important;
+}
+#navLocalSyncBtn {
+    display: none !important;
+}
+/* ترتيب أزرار الشريط العلوي كاملًا */
+.site-nav > .site-brand,
+.site-header > div > .site-brand {
+    order: 0;
+}
+#navLocalSyncBtn {
+    order: 1;
+}
+#navDownloadsBtn {
+    order: 2;
+}
+#navFavoritesBtn {
+    order: 3;
+}
+#navHistoryBtn {
+    order: 4;
+}
+#navNotificationsBtn {
+    order: 5;
+}
+#notificationsBoxWrapper {
+    order: 5;
+}
+#navTraktSettingsBtn {
+    order: 6;
+}
+#navQbitBtn {
+    order: 7;
+}
+#navTmdbKeyBtn {
+    order: 8;
+}
+#navMySitesBtn {
+    order: 9;
+}
+#prefsBtn {
+    order: 10;
+}
+.site-nav-search {
+    order: 11;
+}
+
+/* توحيد ستايل زر My Sites مع بقية أزرار الشريط */
+#navMySitesBtn {
+    background: linear-gradient(120deg, var(--accent), var(--glow)) !important;
+    border: 1px solid color-mix(in srgb, var(--accent) 70%, var(--border)) !important;
+    color: var(--bg) !important;
+    box-shadow: 0 8px 22px color-mix(in srgb, var(--accent) 24%, transparent) !important;
+}
+#navMySitesBtn:hover {
+    filter: brightness(1.08);
+}
+
+.site-nav > button,
+.site-nav > #notificationsBoxWrapper > button {
+    background: var(--surface-2) !important;
+    border-color: var(--border) !important;
+    color: var(--text) !important;
+}
+.site-nav > button:hover,
+.site-nav > #notificationsBoxWrapper > button:hover {
+    border-color: color-mix(in srgb, var(--accent) 55%, var(--border)) !important;
+    background: var(--surface) !important;
+}
+
+.site-nav-search {
+    background: var(--surface) !important;
+    border-color: var(--border) !important;
+}
+
+main section.glass button.bg-slate-800 {
+    background: var(--surface-2) !important;
+    border-color: var(--border) !important;
+    color: var(--text) !important;
+}
+
+#featuredCarousel > button[aria-label="Refresh New Releases"] {
+    background: var(--glass-heavy) !important;
+    border-color: var(--border) !important;
+    color: var(--accent) !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+/* ظل البطاقة عند التمرير يتبع الثيم */
+:root[data-theme] .poster-card:hover {
+    box-shadow: 0 14px 34px color-mix(in srgb, var(--accent) 22%, transparent) !important;
+}
+:root[data-theme] .poster-card {
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35) !important;
+}
+
+.poster-card-footer {
+    min-height: 8.25rem;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+}
+.poster-card-title {
+    min-height: 2.5rem;
+    color: var(--text);
+    line-height: 1.25rem;
+    text-align: left;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+}
+.poster-card-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    min-width: 0;
+}
+.poster-card-source {
+    color: var(--text-muted);
+    font-size: 0.68rem;
+    line-height: 1rem;
+    white-space: normal;
+}
+.poster-card-genres {
+    min-height: 1.25rem;
+    color: var(--accent);
+    font-size: 0.62rem;
+    line-height: 1rem;
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.poster-card:hover .poster-card-title {
+    color: var(--accent);
+}
+.poster-card-trakt-strip {
+    min-height: 1.65rem;
+    pointer-events: none;
+}
+.modal-sites-grid {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+}
+.modal-sites-grid::-webkit-scrollbar {
+    height: 5px;
+}
+.modal-sites-grid::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 9999px;
+}
+.poster-card-date-badge,
+.poster-card-episode-badge {
+    max-width: 58%;
+    min-height: 1.55rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.28rem 0.45rem;
+    border-radius: 0.5rem;
+    border: 1px solid;
+    font-size: 0.62rem;
+    font-weight: 800;
+    line-height: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+.poster-card-date-badge {
+    background: color-mix(in srgb, var(--accent) 28%, rgba(7, 11, 20, 0.82));
+    border-color: color-mix(in srgb, var(--accent) 65%, var(--border));
+    color: var(--text);
+}
+.poster-card-episode-badge {
+    background: color-mix(in srgb, var(--glow) 24%, rgba(7, 11, 20, 0.82));
+    border-color: color-mix(in srgb, var(--glow) 65%, var(--border));
+    color: var(--text);
+}
+@media (max-width: 639px) {
+    .poster-card-footer {
+        min-height: 7.25rem;
+        padding: 0.75rem;
+    }
+    .poster-card-title {
+        min-height: 2.25rem;
+        font-size: 0.75rem;
+    }
+    .poster-card-source,
+    .poster-card-genres {
+        font-size: 0.58rem;
+    }
+}
+:root[data-theme] .site-header {
+    background: linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--bg) 70%, transparent) 0%,
+        color-mix(in srgb, var(--bg) 40%, transparent) 100%
+    ) !important;
+    border-bottom: none !important;
+}
