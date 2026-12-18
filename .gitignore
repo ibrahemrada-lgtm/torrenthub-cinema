@@ -1,0 +1,10 @@
+# Local backup and secret exports
+backup*.json
+torrenthub-data.json
+torrenthub-backup*.json
+*.secret.json
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
+*.log
