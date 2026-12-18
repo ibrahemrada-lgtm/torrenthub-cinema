@@ -2,6 +2,10 @@
 
 TorrentHub is a modular, browser-based discovery and torrent search interface. It combines TMDB metadata, optional qBittorrent control, Trakt calendar and watch status, and direct torrent-site searches in one dashboard.
 
+## Preview
+
+![TorrentHub dashboard preview](screenshots/torrenthub-dashboard.png)
+
 ## Features
 
 - Movie and TV discovery powered by TMDB
