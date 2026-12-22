@@ -496,6 +496,9 @@ function updateModalFavoriteButton() {
 }
 
 function showFavoritesView() {
+    ["catalogSearchControls", "catalogTypeFilters", "torrentSitesSection"].forEach((id) => {
+        document.getElementById(id)?.classList.remove("hidden");
+    });
     setFeaturedCarouselVisibility(false);
     currentMediaType = "favorites";
     ["tmdb", "imdb", "rt", "favorites", "downloads", "trakt-calendar"].forEach((t) => {

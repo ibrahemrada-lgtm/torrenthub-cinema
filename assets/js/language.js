@@ -1189,6 +1189,19 @@
         currentLanguage = language;
         document.documentElement.lang = language;
         document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+        const prevBtn = document.getElementById("featuredPrevBtn");
+        const nextBtn = document.getElementById("featuredNextBtn");
+        if (prevBtn && nextBtn) {
+            prevBtn.querySelector("i")?.setAttribute(
+                "data-lucide",
+                language === "ar" ? "chevron-right" : "chevron-left",
+            );
+            nextBtn.querySelector("i")?.setAttribute(
+                "data-lucide",
+                language === "ar" ? "chevron-left" : "chevron-right",
+            );
+            lucide?.createIcons();
+        }
         updateLanguageButton(language);
         window.refreshVisibleOverviews?.(language);
         const searchInput = document.getElementById("navSearchInput");

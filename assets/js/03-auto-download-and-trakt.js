@@ -17,7 +17,13 @@ function loadTraktConfig() {
 }
 
 function defaultAutoDownloadProfile() {
-    return { resolution: "1080p", audioKeywords: "", subtitleKeywords: "", preferredSites: "" };
+    return {
+        resolution: "1080p",
+        minSizeGb: 0,
+        audioKeywords: "",
+        subtitleKeywords: "",
+        preferredSites: "",
+    };
 }
 
 function normalizeAutoDownloadConfig(raw = {}) {
@@ -31,6 +37,8 @@ function normalizeAutoDownloadConfig(raw = {}) {
         ["audioKeywords", "subtitleKeywords", "preferredSites"].forEach((key) => {
             if (typeof normalized[key] !== "string") normalized[key] = "";
         });
+        const minSizeGb = Number(normalized.minSizeGb);
+        normalized.minSizeGb = Number.isFinite(minSizeGb) && minSizeGb >= 0 ? minSizeGb : 0;
         return normalized;
     };
     const mode = ["off", "confirm", "automatic"].includes(raw.mode) ? raw.mode : "off";
@@ -76,6 +84,7 @@ function openAutoDownloadSettings() {
     ["series", "anime"].forEach((kind) => {
         const profile = autoDownloadConfig.profiles[kind];
         document.getElementById(`${kind}DownloadResolution`).value = profile.resolution;
+        document.getElementById(`${kind}DownloadMinSize`).value = String(profile.minSizeGb || 0);
         document.getElementById(`${kind}DownloadAudio`).value = profile.audioKeywords;
         document.getElementById(`${kind}DownloadSubs`).value = profile.subtitleKeywords;
         document.getElementById(`${kind}DownloadSites`).value = profile.preferredSites;
@@ -97,6 +106,7 @@ function saveAutoDownloadSettings() {
     ["series", "anime"].forEach((kind) => {
         profiles[kind] = {
             resolution: document.getElementById(`${kind}DownloadResolution`).value,
+            minSizeGb: Number(document.getElementById(`${kind}DownloadMinSize`).value) || 0,
             audioKeywords: document.getElementById(`${kind}DownloadAudio`).value.trim(),
             subtitleKeywords: document.getElementById(`${kind}DownloadSubs`).value.trim(),
             preferredSites: document.getElementById(`${kind}DownloadSites`).value.trim(),
@@ -1062,6 +1072,9 @@ window.addEventListener("focus", () => {
 });
 
 async function showTraktCalendarView() {
+    ["catalogSearchControls", "catalogTypeFilters", "torrentSitesSection"].forEach((id) => {
+        document.getElementById(id)?.classList.remove("hidden");
+    });
     setFeaturedCarouselVisibility(false);
     stopDownloadsPolling();
     currentMediaType = "trakt_calendar";

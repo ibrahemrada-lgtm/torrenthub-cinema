@@ -296,19 +296,6 @@ function populateEpisodeOptions(count, episodesList) {
 
 function handleEpisodeChange(refreshWatchState = true) {
     const epVal = document.getElementById("episodeSelect").value;
-    const previewEl = document.getElementById("selectedEpisodeTitlePreview");
-    if (epVal !== "all") {
-        const epNum = parseInt(epVal, 10);
-        const foundEp = currentSeasonEpisodesCache.find((e) => e.episode_number === epNum);
-        if (foundEp?.name) {
-            previewEl.textContent = `Episode ${padNum(epNum)}: ${foundEp.name}`;
-            previewEl.classList.remove("hidden");
-        } else {
-            previewEl.classList.add("hidden");
-        }
-    } else {
-        previewEl.classList.add("hidden");
-    }
     updateFormattedSearchQuery();
     if (refreshWatchState) refreshCurrentTraktWatchedState();
 }
@@ -353,6 +340,9 @@ function closeMovieModal() {
     const modal = document.getElementById("movieModal");
     modal.classList.add("hidden");
     modal.classList.remove("flex");
+    document.body.classList.remove("modal-open");
+    document.documentElement.classList.remove("modal-open");
+    document.body.style.removeProperty("overflow");
 }
 
 function buildSearchUrl(siteUrlTemplate, queryText) {

@@ -125,7 +125,6 @@ function syncTraktCalendarEpisodeNotifications(entries) {
     if (!Array.isArray(entries) || entries.length === 0) return 0;
 
     const now = Date.now();
-    const hadNotificationBaseline = traktEpisodeNotifications.length > 0;
     const previousMap = new Map(traktEpisodeNotifications.map((n) => [n.key, n]));
     let newlyDiscoveredCount = 0;
     const newlyDiscoveredEntries = [];
@@ -168,7 +167,7 @@ function syncTraktCalendarEpisodeNotifications(entries) {
         showToast(`🆕 ${newlyDiscoveredCount} new episodes appeared in your Trakt calendar`);
     }
 
-    if (hadNotificationBaseline && newlyDiscoveredEntries.length > 0) {
+    if (newlyDiscoveredEntries.length > 0) {
         processAutoDownloadEpisodes(newlyDiscoveredEntries);
     }
     return newlyDiscoveredCount;
@@ -179,6 +178,16 @@ async function pollTraktEpisodeNotifications() {
     try {
         const entries = await fetchTraktCalendarEntries();
         syncTraktCalendarEpisodeNotifications(entries);
+        const now = Date.now();
+        processAutoDownloadEpisodes(
+            entries.filter(
+                (entry) =>
+                    entry?.mediaType === "tv" &&
+                    entry?.episodeCode &&
+                    entry?.airDate &&
+                    new Date(entry.airDate).getTime() <= now,
+            ),
+        );
         await retryPendingAutoDownloads(entries);
     } catch (e) {}
 }
@@ -264,6 +273,8 @@ function autoEpisodeMatchesRelease(name, entry) {
 
 function getAutoDownloadCandidates(results, entry, profile) {
     const minResolution = Number.parseInt(profile.resolution, 10) || 0;
+    const minSizeGb = Number(profile.minSizeGb) || 0;
+    const minSizeBytes = minSizeGb * 1024 * 1024 * 1024;
     const audioKeywords = splitAutoKeywords(profile.audioKeywords);
     const subtitleKeywords = splitAutoKeywords(profile.subtitleKeywords);
     const preferredSites = splitAutoKeywords(profile.preferredSites);
@@ -281,6 +292,7 @@ function getAutoDownloadCandidates(results, entry, profile) {
             if (!isVideoTorrentItem(item) || !autoEpisodeMatchesRelease(name, entry)) return false;
             if (!titleWords.some((word) => name.toLowerCase().includes(word))) return false;
             if (minResolution && getReleaseResolutionRank(name) < minResolution) return false;
+            if (minSizeBytes && (Number(item.fileSize) || 0) < minSizeBytes) return false;
             const lowerName = name.toLowerCase();
             if (audioKeywords.length && !audioKeywords.some((keyword) => lowerName.includes(keyword)))
                 return false;
@@ -394,6 +406,55 @@ async function addAutoDownloadToQbit(candidate, fetchOptions) {
     if (/^fails?\.?$/i.test(resultText)) throw new Error("qBittorrent could not add the torrent link.");
 }
 
+async function approvePendingAutoDownload(key) {
+    try {
+        key = decodeURIComponent(key);
+    } catch (error) {
+        return;
+    }
+    const pending = autoDownloadHistory[key];
+    if (!pending || pending.state !== "waiting_approval" || !pending.candidate?.fileUrl) {
+        showToast("The download is no longer waiting for approval");
+        return;
+    }
+    try {
+        const fetchOptions = await createQbitSessionOptions();
+        await addAutoDownloadToQbit(pending.candidate, fetchOptions);
+        autoDownloadHistory[key] = {
+            ...pending,
+            state: "added",
+            updatedAt: Date.now(),
+        };
+        saveAutoDownloadHistory();
+        showToast(`Started download: ${pending.title || pending.release || "Torrent"}`);
+        if (typeof fetchAndRenderQbitDownloads === "function") {
+            await fetchAndRenderQbitDownloads(false);
+        }
+    } catch (error) {
+        showToast(error?.message || "Could not start the download");
+    }
+}
+
+function declinePendingAutoDownload(key) {
+    try {
+        key = decodeURIComponent(key);
+    } catch (error) {
+        return;
+    }
+    const pending = autoDownloadHistory[key];
+    if (!pending) return;
+    autoDownloadHistory[key] = {
+        ...pending,
+        state: "declined",
+        updatedAt: Date.now(),
+    };
+    saveAutoDownloadHistory();
+    showToast("Download declined");
+    if (typeof fetchAndRenderQbitDownloads === "function") {
+        fetchAndRenderQbitDownloads(false);
+    }
+}
+
 async function processAutoDownloadEpisode(entry) {
     const key = getAutoEpisodeKey(entry);
     const current = autoDownloadHistory[key];
@@ -407,7 +468,12 @@ async function processAutoDownloadEpisode(entry) {
     )
         return;
     if (autoDownloadActiveJobs.has(key)) return;
-    if (current?.state === "added" || current?.state === "already_present" || current?.state === "declined")
+    if (
+        current?.state === "added" ||
+        current?.state === "already_present" ||
+        current?.state === "declined" ||
+        current?.state === "waiting_approval"
+    )
         return;
     if (current?.state === "not_found" && now - Number(current.updatedAt || 0) < 30 * 60 * 1000) return;
 
@@ -466,19 +532,28 @@ async function processAutoDownloadEpisode(entry) {
             const subtitleSummary = detectedSubs.length
                 ? detectedSubs.join(", ")
                 : "Not clearly specified in the release name";
-            const approved = window.confirm(
-                `Found a release for ${entry.episodeCode} of "${entry.title}":\n\n${name}\nEngine: ${site}\nResolution: ${extractVideoResolution(name)}\nAudio: ${profile.audioKeywords || extractAudioSystem(name)}\nSubtitles: ${subtitleSummary}\n\nAdd it to qBittorrent?`,
-            );
-            if (!approved) {
-                autoDownloadHistory[key] = {
-                    state: "declined",
-                    updatedAt: Date.now(),
-                    title: entry.title,
-                    episodeCode: entry.episodeCode,
-                };
-                saveAutoDownloadHistory();
-                return;
+            autoDownloadHistory[key] = {
+                state: "waiting_approval",
+                updatedAt: Date.now(),
+                title: entry.title,
+                episodeCode: entry.episodeCode,
+                release: name,
+                site,
+                candidate: {
+                    fileUrl: String(candidate.fileUrl || ""),
+                    fileName: name,
+                    site,
+                    resolution: extractVideoResolution(name),
+                    audio: profile.audioKeywords || extractAudioSystem(name),
+                    subtitles: subtitleSummary,
+                },
+            };
+            saveAutoDownloadHistory();
+            if (typeof fetchAndRenderQbitDownloads === "function" && currentMediaType === "downloads") {
+                await fetchAndRenderQbitDownloads(false);
             }
+            showToast(`Waiting for approval: ${entry.title} ${entry.episodeCode}`);
+            return;
         }
 
         await addAutoDownloadToQbit(candidate, fetchOptions);
@@ -548,4 +623,53 @@ async function retryPendingAutoDownloads(entries) {
         .map(([key]) => pending.get(key))
         .filter(Boolean);
     processAutoDownloadEpisodes(retryable);
+}
+
+async function refreshQbitDownloadsAndAutoSearch() {
+    qbitDownloadsFilter = "all";
+
+    if (typeof fetchAndRenderQbitDownloads === "function") {
+        await fetchAndRenderQbitDownloads(false);
+    }
+
+    if (
+        autoDownloadConfig.mode === "off" ||
+        !qbitConfig.enabled ||
+        !traktConfig?.clientId ||
+        !traktConfig?.accessToken ||
+        typeof fetchTraktCalendarEntries !== "function"
+    ) {
+        showToast("Downloads refreshed");
+        return;
+    }
+
+    showToast("Refreshing automatic download search...");
+    try {
+        const entries = await fetchTraktCalendarEntries();
+        syncTraktCalendarEpisodeNotifications(entries);
+
+        let changed = false;
+        Object.entries(autoDownloadHistory).forEach(([key, state]) => {
+            if (["not_found", "error", "declined"].includes(state?.state)) {
+                delete autoDownloadHistory[key];
+                changed = true;
+            }
+        });
+        if (changed) saveAutoDownloadHistory();
+
+        const airedEntries = entries.filter(
+            (entry) =>
+                entry?.mediaType === "tv" &&
+                entry?.episodeCode &&
+                entry?.airDate &&
+                new Date(entry.airDate).getTime() <= Date.now(),
+        );
+        processAutoDownloadEpisodes(airedEntries);
+
+        if (typeof fetchAndRenderQbitDownloads === "function") {
+            await fetchAndRenderQbitDownloads(false);
+        }
+    } catch (error) {
+        showToast(error?.message || "Could not refresh automatic downloads");
+    }
 }

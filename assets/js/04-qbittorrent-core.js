@@ -307,6 +307,9 @@ function translateTorrentState(state) {
 
 async function showDownloadsView() {
     setFeaturedCarouselVisibility(false);
+    ["catalogSearchControls", "catalogTypeFilters", "torrentSitesSection", "catalogFilters"].forEach((id) => {
+        document.getElementById(id)?.classList.add("hidden");
+    });
     currentMediaType = "downloads";
     ["tmdb", "imdb", "rt", "favorites", "downloads", "trakt-calendar"].forEach((t) => {
         const btn = document.getElementById(`tab-${t}`);
@@ -320,7 +323,8 @@ async function showDownloadsView() {
     document.getElementById("loadMoreSectionsWrap").classList.add("hidden");
     document.getElementById("emptyState").classList.add("hidden");
     document.getElementById("resultsHeading").textContent = "Download Manager (qBittorrent Downloads)";
-    document.getElementById("resultsCount").textContent = "Refresh";
+    document.getElementById("resultsCount").innerHTML =
+        `<button type="button" onclick="refreshQbitDownloadsAndAutoSearch()" class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-800/80 text-slate-400 border border-slate-700/50 hover:text-cyan-300 hover:border-cyan-500/50 transition">Refresh</button>`;
 
     stopDownloadsPolling();
     await fetchAndRenderQbitDownloads(true);
@@ -424,9 +428,10 @@ function renderQbitDownloadsDashboard() {
     const filteredList = qbitTorrentsCache.filter((t) => {
         const prog = Number(t.progress) || 0;
         if (qbitDownloadsFilter === "active")
-            return prog < 1 && t.state !== "pausedDL" && t.state !== "stoppedDL";
+            return prog < 1 && !["pausedDL", "stoppedDL", "pausedUP", "stoppedUP"].includes(t.state);
         if (qbitDownloadsFilter === "completed") return prog >= 1;
-        if (qbitDownloadsFilter === "paused") return t.state === "pausedDL" || t.state === "stoppedDL";
+        if (qbitDownloadsFilter === "paused")
+            return ["pausedDL", "stoppedDL", "pausedUP", "stoppedUP"].includes(t.state);
         return true;
     });
     const autoModeLabel =
@@ -435,20 +440,37 @@ function renderQbitDownloadsDashboard() {
             confirm: "Waiting for your approval",
             automatic: "Automatic",
         }[autoDownloadConfig.mode] || "Stopped";
+    const pendingAutoDownloads = Object.entries(autoDownloadHistory)
+        .filter(([, item]) => item?.state === "waiting_approval")
+        .sort((a, b) => Number(b[1]?.updatedAt || 0) - Number(a[1]?.updatedAt || 0));
+    const pendingHtml = pendingAutoDownloads.length
+        ? `<div class="glass rounded-2xl p-4 border border-amber-500/30 space-y-3">
+            <div class="flex items-center justify-between gap-3">
+                <div class="text-sm font-extrabold text-amber-300">Waiting for download approval</div>
+                <span class="text-xs text-slate-400">${pendingAutoDownloads.length} pending</span>
+            </div>
+            ${pendingAutoDownloads
+                .map(([key, item]) => {
+                    const safeKey = encodeURIComponent(key);
+                    return `<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-950/60 p-3">
+                        <div class="min-w-0">
+                            <div dir="ltr" class="text-sm font-bold text-white font-en break-words">${escapeHTML(item.title || "Torrent")} ${escapeHTML(item.episodeCode || "")}</div>
+                            <div dir="ltr" class="mt-1 text-xs text-slate-400 font-en break-words">${escapeHTML(item.release || item.candidate?.fileName || "Release found")}</div>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button type="button" onclick="approvePendingAutoDownload('${safeKey}')" class="px-3 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 text-xs font-bold flex items-center gap-1.5 transition active:scale-95">
+                                <i data-lucide="play" class="w-3.5 h-3.5"></i><span>Start</span>
+                            </button>
+                            <button type="button" onclick="declinePendingAutoDownload('${safeKey}')" class="px-3 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-300 text-xs font-bold transition active:scale-95">Decline</button>
+                        </div>
+                    </div>`;
+                })
+                .join("")}
+        </div>`
+        : "";
 
     const summaryHtml = `
     <div class="glass rounded-2xl p-4 border border-slate-800/90 flex flex-wrap items-center justify-between gap-4">
-        <div class="w-full flex flex-wrap items-center gap-3 border-b border-slate-800/80 pb-3 text-xs sm:text-sm">
-            <span class="font-bold text-slate-400">New downloads:</span>
-            <label class="inline-flex items-center gap-2 text-slate-200 cursor-pointer">
-                <input id="qbitSequentialDownloadPreference" type="checkbox" ${qbitDownloadPreferences.sequentialDownload ? "checked" : ""} onchange="updateQbitDownloadPreference('sequentialDownload', this.checked)" class="accent-cyan-500" />
-                <span>Download in sequential order</span>
-            </label>
-            <label class="inline-flex items-center gap-2 text-slate-200 cursor-pointer">
-                <input id="qbitFirstLastPiecePreference" type="checkbox" ${qbitDownloadPreferences.firstLastPiecePrio ? "checked" : ""} onchange="updateQbitDownloadPreference('firstLastPiecePrio', this.checked)" class="accent-cyan-500" />
-                <span>Download first and last pieces first</span>
-            </label>
-        </div>
         <div class="flex flex-wrap items-center gap-3 sm:gap-5 text-xs sm:text-sm">
             <div class="flex items-center gap-1.5 bg-cyan-500/10 border border-cyan-500/30 px-3 py-1.5 rounded-xl">
                 <i data-lucide="arrow-down" class="w-4 h-4 text-cyan-400"></i>
@@ -476,6 +498,7 @@ function renderQbitDownloadsDashboard() {
             <button type="button" onclick="setDownloadsSubFilter('paused')" class="px-3 py-1 rounded-lg text-xs font-bold transition ${qbitDownloadsFilter === "paused" ? "bg-slate-700 text-white" : "text-slate-400 hover:text-white"}">Paused</button>
         </div>
     </div>
+    ${pendingHtml}
 `;
 
     if (filteredList.length === 0) {
@@ -494,7 +517,7 @@ function renderQbitDownloadsDashboard() {
         .map((t) => {
             const progressPct = Math.min(100, Math.max(0, (Number(t.progress) || 0) * 100)).toFixed(1);
             const stateInfo = translateTorrentState(t.state);
-            const isPaused = t.state === "pausedDL" || t.state === "stoppedDL";
+            const isPaused = ["pausedDL", "stoppedDL", "pausedUP", "stoppedUP"].includes(t.state);
             const dlSpeedText = `${formatBytesSize(t.dlspeed || 0)}/s`;
             const etaText = (Number(t.progress) || 0) >= 1 ? "Complete" : formatEtaSeconds(t.eta);
             const downloadedText = `${formatBytesSize(t.completed || 0)} / ${formatBytesSize(t.size || 0)}`;
@@ -543,11 +566,11 @@ function renderQbitDownloadsDashboard() {
                         isPaused
                             ? `<button type="button" onclick="controlQbitTorrent('${safeHash}', 'resume')" title="Resume" class="px-3 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 text-xs font-bold flex items-center gap-1 transition active:scale-95">
                             <i data-lucide="play" class="w-3.5 h-3.5"></i>
-                            <span>Resume</span>
+                            <span>Start</span>
                            </button>`
                             : `<button type="button" onclick="controlQbitTorrent('${safeHash}', 'pause')" title="Pause" class="px-3 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 text-xs font-bold flex items-center gap-1 transition active:scale-95">
                             <i data-lucide="pause" class="w-3.5 h-3.5"></i>
-                            <span>Off</span>
+                            <span>Stop</span>
                            </button>`
                     }
                     <button type="button" onclick="controlQbitTorrent('${safeHash}', 'delete')" title="Delete" class="px-3 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-300 text-xs font-bold flex items-center gap-1 transition active:scale-95">
@@ -591,30 +614,42 @@ async function controlQbitTorrent(encodedHash, action) {
     const hash = decodeURIComponent(encodedHash || "");
     if (!hash || !qbitConfig.enabled) return;
     const baseUrl = qbitConfig.url.replace(/\/+$/, "");
+    let lastError = "";
     try {
-        const fetchOpts = qbitConfig.username && qbitConfig.password ? { credentials: "include" } : {};
+        const fetchOpts = typeof createQbitSessionOptions === "function"
+            ? await createQbitSessionOptions()
+            : qbitConfig.username && qbitConfig.password
+              ? { credentials: "include" }
+              : {};
         const body = new URLSearchParams();
         body.append("hashes", hash);
         if (action === "delete") body.append("deleteFiles", "false");
-        const endpoint =
+        const endpoints =
             action === "delete"
-                ? "/api/v2/torrents/delete"
+                ? ["/api/v2/torrents/delete"]
                 : action === "resume"
-                  ? "/api/v2/torrents/resume"
-                  : "/api/v2/torrents/pause";
-        const res = await fetch(`${baseUrl}${endpoint}`, { method: "POST", body, ...fetchOpts });
-        if (res.ok) {
-            showToast(
-                action === "delete"
-                    ? "Torrent deleted"
-                    : action === "resume"
-                      ? "Download resumed"
-                      : "Download paused",
-            );
-            await fetchAndRenderQbitDownloads(false);
+                  ? ["/api/v2/torrents/resume", "/api/v2/torrents/start"]
+                  : ["/api/v2/torrents/pause", "/api/v2/torrents/stop"];
+        let succeeded = false;
+        for (const endpoint of endpoints) {
+            const res = await fetch(`${baseUrl}${endpoint}`, { method: "POST", body, ...fetchOpts });
+            if (res.ok) {
+                succeeded = true;
+                break;
+            }
+            lastError = `${res.status} ${await res.text()}`.trim();
         }
+        if (!succeeded) throw new Error(lastError || "qBittorrent rejected the command");
+        showToast(
+            action === "delete"
+                ? "Torrent deleted"
+                : action === "resume"
+                  ? "Download started"
+                  : "Download stopped",
+        );
+        await fetchAndRenderQbitDownloads(false);
     } catch (e) {
-        showToast("Could not execute the qBittorrent command");
+        showToast(e?.message ? `Could not execute qBittorrent command: ${e.message}` : "Could not execute the qBittorrent command");
     }
 }
 
@@ -634,7 +669,55 @@ function stopAndHideQbitResults() {
     qbitIsSearchRunning = false;
     qbitRawResults = [];
     const container = document.getElementById("qbitResultsContainer");
-    if (container) container.classList.add("hidden");
+    if (container) {
+        container.classList.add("hidden");
+        container.classList.remove("qbit-results-window");
+        container.style.left = "";
+        container.style.top = "";
+        container.style.transform = "";
+    }
+}
+
+function initQbitResultsDrag() {
+    const container = document.getElementById("qbitResultsContainer");
+    const header = document.getElementById("qbitResultsHeader");
+    if (!container || !header || header.dataset.dragReady === "true") return;
+    header.dataset.dragReady = "true";
+
+    let dragState = null;
+    header.addEventListener("pointerdown", (event) => {
+        if (event.button !== 0 || event.target.closest("button, input, select, a")) return;
+        const rect = container.getBoundingClientRect();
+        container.style.left = `${rect.left}px`;
+        container.style.top = `${rect.top}px`;
+        container.style.transform = "none";
+        dragState = {
+            pointerId: event.pointerId,
+            offsetX: event.clientX - rect.left,
+            offsetY: event.clientY - rect.top,
+        };
+        header.setPointerCapture(event.pointerId);
+    });
+
+    header.addEventListener("pointermove", (event) => {
+        if (!dragState || dragState.pointerId !== event.pointerId) return;
+        const maxLeft = Math.max(0, window.innerWidth - container.offsetWidth);
+        const maxTop = Math.max(0, window.innerHeight - container.offsetHeight);
+        const left = Math.min(maxLeft, Math.max(0, event.clientX - dragState.offsetX));
+        const top = Math.min(maxTop, Math.max(0, event.clientY - dragState.offsetY));
+        container.style.left = `${left}px`;
+        container.style.top = `${top}px`;
+    });
+
+    const finishDrag = (event) => {
+        if (!dragState || dragState.pointerId !== event.pointerId) return;
+        dragState = null;
+        if (header.hasPointerCapture(event.pointerId)) {
+            header.releasePointerCapture(event.pointerId);
+        }
+    };
+    header.addEventListener("pointerup", finishDrag);
+    header.addEventListener("pointercancel", finishDrag);
 }
 
 function toggleQbitQualityFilter(key) {
@@ -973,6 +1056,11 @@ async function sendSearchToQBittorrent() {
     const listEl = document.getElementById("qbitResultsList");
 
     container.classList.remove("hidden");
+    container.classList.add("qbit-results-window");
+    container.style.left = "";
+    container.style.top = "";
+    container.style.transform = "";
+    initQbitResultsDrag();
     spinner.classList.remove("hidden");
     qbitIsSearchRunning = true;
     qbitRawResults = [];
