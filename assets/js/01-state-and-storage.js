@@ -335,8 +335,8 @@ let traktConfig = { clientId: "", accessToken: "", days: 14, startDate: "", endD
 let autoDownloadConfig = {
     mode: "off",
     profiles: {
-        series: { resolution: "1080p", audioKeywords: "", subtitleKeywords: "", preferredSites: "" },
-        anime: { resolution: "1080p", audioKeywords: "", subtitleKeywords: "", preferredSites: "" },
+        series: { resolution: "1080p", minSizeGb: 0, audioKeywords: "", subtitleKeywords: "", preferredSites: "" },
+        anime: { resolution: "1080p", minSizeGb: 0, audioKeywords: "", subtitleKeywords: "", preferredSites: "" },
     },
 };
 let autoDownloadHistory = {};

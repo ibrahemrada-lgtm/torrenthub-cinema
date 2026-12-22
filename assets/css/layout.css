@@ -8,6 +8,64 @@ body {
     color: #f3f4f6;
     overflow-x: hidden;
 }
+body.modal-open,
+html.modal-open {
+    overflow: hidden;
+    overscroll-behavior: none;
+}
+body.modal-open,
+body.modal-open::-webkit-scrollbar,
+html.modal-open,
+html.modal-open::-webkit-scrollbar {
+    scrollbar-width: none;
+}
+body.modal-open::-webkit-scrollbar,
+html.modal-open::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
+.torrent-search-panel {
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    overflow: visible;
+    scrollbar-width: none;
+}
+
+.torrent-search-panel::-webkit-scrollbar {
+    display: none;
+    width: 0;
+}
+
+#qbitResultsContainer.qbit-results-window {
+    position: fixed;
+    z-index: 90;
+    left: 50%;
+    top: 50%;
+    width: min(92vw, 1500px);
+    height: min(86vh, 900px);
+    margin: 0;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+#qbitResultsContainer.qbit-results-window #qbitResultsHeader {
+    flex: 0 0 auto;
+    cursor: move;
+    user-select: none;
+    touch-action: none;
+}
+
+#qbitResultsContainer.qbit-results-window #qbitResultsList {
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: none;
+    cursor: default;
+}
 body.search-active main {
     padding-top: 5.25rem !important;
 }

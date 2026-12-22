@@ -219,6 +219,11 @@ function buildPosterCardHTML(item, idx) {
 }
 
 function setMediaType(type) {
+    if (type !== "downloads") {
+        ["catalogSearchControls", "catalogTypeFilters", "torrentSitesSection"].forEach((id) => {
+            document.getElementById(id)?.classList.remove("hidden");
+        });
+    }
     if (type !== "downloads") stopDownloadsPolling();
     currentMediaType = type;
     ["tmdb", "imdb", "rt", "favorites", "downloads", "trakt-calendar"].forEach((t) => {
@@ -399,7 +404,6 @@ async function openMovieModal(item) {
     syncQualityChipsVisual();
 
     const tvBox = document.getElementById("tvSelectorBox");
-    document.getElementById("selectedEpisodeTitlePreview").classList.add("hidden");
 
     if (item.mediaType === "tv") {
         tvBox.classList.remove("hidden");
@@ -434,6 +438,9 @@ async function openMovieModal(item) {
     const modal = document.getElementById("movieModal");
     modal.classList.remove("hidden");
     modal.classList.add("flex");
+    document.body.classList.add("modal-open");
+    document.documentElement.classList.add("modal-open");
+    document.body.style.overflow = "hidden";
     lucide.createIcons();
     loadMovieTrailer(item);
 

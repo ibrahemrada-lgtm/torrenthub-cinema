@@ -118,7 +118,8 @@ function makeSelect(id, label, items, textFn, current, onChange) {
         const option = document.createElement("option");
         option.value = item.id;
         option.textContent = textFn(item);
-        option.style.background = "#0f172a";
+        option.style.background = "var(--surface)";
+        option.style.color = "var(--text)";
         select.appendChild(option);
     });
     select.value = current;
